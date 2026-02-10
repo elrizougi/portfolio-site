@@ -1,5 +1,6 @@
 import { Calendar, Clock, ArrowLeft, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import { Link } from "wouter";
 
 interface BlogPostProps {
   id: number;
@@ -42,9 +43,9 @@ export default function BlogCard({ id, title, excerpt, image, date, readTime, ca
         <p className="text-slate-400 text-sm line-clamp-3 mb-4">
           {excerpt}
         </p>
-        <button className="text-indigo-400 text-sm font-medium flex items-center gap-2 hover:underline group-hover:gap-3 transition-all">
+        <Link href={`/blog/${id}`} className="text-indigo-400 text-sm font-medium flex items-center gap-2 hover:underline group-hover:gap-3 transition-all" data-testid={`link-read-more-${id}`}>
           {t('common.readMore')} <ArrowIcon className="h-3 w-3" />
-        </button>
+        </Link>
       </div>
     </div>
   );
