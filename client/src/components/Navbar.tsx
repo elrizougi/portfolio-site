@@ -26,11 +26,8 @@ export default function Navbar() {
   return (
     <nav className="sticky top-0 z-50 w-full border-b border-slate-700/30 bg-[#0a0a1a]/80 backdrop-blur-xl">
       <div className="container flex h-16 items-center justify-between px-4 md:px-8">
-        <Link href="/" className="flex items-center space-x-2 space-x-reverse rtl:space-x-reverse ltr:space-x cursor-pointer">
-          <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-            <span className="text-white font-bold text-lg font-heading">A</span>
-          </div>
-          <span className="font-heading font-bold text-xl hidden sm:inline-block text-white">Analyzeforce</span>
+        <Link href="/" className="flex items-center gap-2 cursor-pointer">
+          <img src="/logo.png" alt="مجرد تكنيك" className="h-8 brightness-0 invert" />
         </Link>
 
         <div className="hidden md:flex items-center gap-6">

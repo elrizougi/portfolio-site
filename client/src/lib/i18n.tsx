@@ -73,7 +73,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'about.description': 'فريق من الخبراء المتمرسين نعمل مع شركات عالمية، نتميز بالشغف والتفاني في كل ما نقوم به.',
     'about.who.title': 'هويتنا',
     'about.who.content': 'نحن لا نخاف التحديات؛ بل نراها فرصاً للنمو والتطور، مما يدفعنا دائماً لتقديم الأفضل. نحن متعلمون مدى الحياة، ملتزمون بتطوير مهاراتنا ومعرفتنا لتقديم أفضل الحلول والاستشارات لعملائنا. بالإضافة إلى ذلك، نمتلك مهارات تقنية متنوعة ولدينا القدرة على التدريب والتصميم وتطوير استراتيجيات فعالة لتحقيق أهداف عملائنا بنجاح.',
-    'about.why.title': 'لماذا تختار Analyzeforce؟',
+    'about.why.title': 'لماذا تختار مجرد تكنيك؟',
     
     'about.card.professionals': 'محترفون ذوو خبرة',
     'about.card.professionals.desc': 'نقدم خدمات عالية الجودة من خلال مستشارين تقنيين ذوي مهارات عالية.',
@@ -147,7 +147,7 @@ export const translations: Record<Language, Record<string, string>> = {
     'about.description': 'A team of seasoned experts working with global companies, characterized by passion and dedication in everything we do.',
     'about.who.title': 'Who We Are',
     'about.who.content': 'We do not fear challenges; rather, we see them as opportunities for growth and development, which always drives us to achieve the best. We are lifelong learners, committed to developing our skills and knowledge to provide the best solutions and consultations to our clients. Additionally, we possess diverse technical skills and have the ability to train, design, and develop effective strategies to successfully achieve our clients’ goals.',
-    'about.why.title': 'Why Choose Analyzeforce?',
+    'about.why.title': 'Why Choose Justtechnic?',
     
     'about.card.professionals': 'Experienced Professionals',
     'about.card.professionals.desc': 'We deliver high quality services through highly skilled technical consultants.',

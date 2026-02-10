@@ -1,8 +1,8 @@
-# Analyzeforce Portfolio & Blog
+# مجرد تكنيك (Justtechnic) Portfolio & Blog
 
 ## Overview
 
-Analyzeforce is a bilingual (Arabic/English) portfolio and blog website for a data analytics and business intelligence company. It showcases services (projects), blog posts, and provides a contact form for inquiries. The application includes a client-facing public site and an admin dashboard for managing content (projects, blog posts, and messages).
+Justtechnic (مجرد تكنيك) is a bilingual (Arabic/English) portfolio and blog website for a data analytics and business intelligence company. It showcases services (projects), blog posts, and provides a contact form for inquiries. The application includes a client-facing public site and an admin dashboard for managing content (projects, blog posts, and messages).
 
 The app is built as a full-stack TypeScript application with a React frontend and Express backend, using PostgreSQL for data persistence via Drizzle ORM.
 

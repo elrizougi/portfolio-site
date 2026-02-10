@@ -82,7 +82,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-sm font-medium opacity-80">{t('contact.label.email')}</p>
-                      <p className="font-semibold">contact@analyzeforce.com</p>
+                      <p className="font-semibold">contact@justtechnic.com</p>
                     </div>
                   </div>
                   
