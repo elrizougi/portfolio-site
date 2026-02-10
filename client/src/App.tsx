@@ -10,6 +10,7 @@ import Home from "@/pages/Home";
 import Projects from "@/pages/Projects";
 import Blog from "@/pages/Blog";
 import BlogPost from "@/pages/BlogPost";
+import ProjectDetail from "@/pages/ProjectDetail";
 import Resume from "@/pages/Resume";
 import Contact from "@/pages/Contact";
 
@@ -31,6 +32,7 @@ function Router() {
       {/* Public Routes */}
       <Route path="/" component={Home} />
       <Route path="/projects" component={Projects} />
+      <Route path="/projects/:id" component={ProjectDetail} />
       <Route path="/blog" component={Blog} />
       <Route path="/blog/:id" component={BlogPost} />
       <Route path="/resume" component={Resume} />

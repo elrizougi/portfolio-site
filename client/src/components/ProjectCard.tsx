@@ -2,8 +2,10 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github, Download, Video, UserCircle } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import { Link } from "wouter";
 
 interface ProjectProps {
+  id?: number;
   title: string;
   description: string;
   image: string;
@@ -15,7 +17,7 @@ interface ProjectProps {
   authorUrl?: string | null;
 }
 
-export default function ProjectCard({ title, description, image, tags, demoUrl, repoUrl, filesUrl, videoUrl, authorUrl }: ProjectProps) {
+export default function ProjectCard({ id, title, description, image, tags, demoUrl, repoUrl, filesUrl, videoUrl, authorUrl }: ProjectProps) {
   const { t, isRTL } = useLanguage();
 
   const hasExtraLinks = filesUrl || videoUrl || authorUrl;
@@ -45,14 +47,16 @@ export default function ProjectCard({ title, description, image, tags, demoUrl, 
           )}
         </div>
       </div>
-      <div className="p-5 pb-2">
-        <h3 className="font-heading text-xl font-bold text-white">{title}</h3>
-      </div>
-      <div className="px-5 pb-4">
-        <p className="text-slate-400 text-sm leading-relaxed line-clamp-3">
-          {description}
-        </p>
-      </div>
+      <Link href={id ? `/projects/${id}` : "#"} className="block">
+        <div className="p-5 pb-2">
+          <h3 className="font-heading text-xl font-bold text-white group-hover:text-indigo-400 transition-colors">{title}</h3>
+        </div>
+        <div className="px-5 pb-4">
+          <p className="text-slate-400 text-sm leading-relaxed line-clamp-3">
+            {description}
+          </p>
+        </div>
+      </Link>
       <div className="px-5 pb-4 flex flex-wrap gap-2">
         {tags.map((tag) => (
           <span key={tag} className="text-xs px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
