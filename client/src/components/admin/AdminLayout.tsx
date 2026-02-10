@@ -35,16 +35,19 @@ export default function AdminLayout({ children, title }: AdminLayoutProps) {
       </div>
       <nav className="flex-1 p-4 space-y-2">
         {sidebarItems.map((item) => (
-          <Link key={item.href} href={item.href}>
-            <a className={cn(
-              "flex items-center gap-3 px-4 py-3 rounded-md transition-colors",
-              location === item.href 
-                ? "bg-primary text-primary-foreground" 
+          <Link
+            key={item.href}
+            href={item.href}
+            className={cn(
+              "flex items-center gap-3 px-4 py-3 rounded-md transition-colors cursor-pointer",
+              location === item.href
+                ? "bg-primary text-primary-foreground"
                 : "hover:bg-muted text-muted-foreground hover:text-foreground"
-            )}>
-              <item.icon className="h-5 w-5" />
-              <span className="font-medium">{item.label}</span>
-            </a>
+            )}
+            onClick={() => setIsOpen(false)}
+          >
+            <item.icon className="h-5 w-5" />
+            <span className="font-medium">{item.label}</span>
           </Link>
         ))}
       </nav>
@@ -59,12 +62,10 @@ export default function AdminLayout({ children, title }: AdminLayoutProps) {
 
   return (
     <div className="min-h-screen bg-muted/20 flex" dir="rtl">
-      {/* Desktop Sidebar */}
       <aside className="hidden md:block w-64 bg-background border-l fixed inset-y-0 right-0 z-30">
         <SidebarContent />
       </aside>
 
-      {/* Main Content */}
       <main className="flex-1 md:mr-64 min-h-screen flex flex-col">
         <header className="h-16 border-b bg-background flex items-center justify-between px-4 sticky top-0 z-20">
           <div className="flex items-center gap-4">
