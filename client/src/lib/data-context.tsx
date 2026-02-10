@@ -22,6 +22,7 @@ interface DataContextType {
   isAuthenticated: boolean;
   login: (password: string) => Promise<boolean>;
   logout: () => void;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<{ success: boolean; message?: string }>;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -104,6 +105,16 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
 
   const logout = () => setIsAuthenticated(false);
 
+  const changePassword = async (currentPassword: string, newPassword: string): Promise<{ success: boolean; message?: string }> => {
+    try {
+      const res = await apiRequest('POST', '/api/auth/change-password', { currentPassword, newPassword });
+      const data = await res.json();
+      return data;
+    } catch {
+      return { success: false, message: "فشل تغيير كلمة المرور" };
+    }
+  };
+
   return (
     <DataContext.Provider value={{
       projects,
@@ -123,7 +134,8 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
       deleteMessage,
       isAuthenticated,
       login,
-      logout
+      logout,
+      changePassword
     }}>
       {children}
     </DataContext.Provider>

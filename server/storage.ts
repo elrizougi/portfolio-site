@@ -1,7 +1,8 @@
 import { eq } from "drizzle-orm";
 import { db } from "./db";
+import bcrypt from "bcrypt";
 import {
-  users, projects, blogPosts, messages,
+  users, projects, blogPosts, messages, adminSettings,
   type User, type InsertUser,
   type Project, type InsertProject,
   type BlogPost, type InsertBlogPost,
@@ -24,6 +25,9 @@ export interface IStorage {
   createBlogPost(post: InsertBlogPost): Promise<BlogPost>;
   updateBlogPost(id: number, post: Partial<InsertBlogPost>): Promise<BlogPost | undefined>;
   deleteBlogPost(id: number): Promise<boolean>;
+
+  verifyAdminPassword(password: string): Promise<boolean>;
+  setAdminPassword(password: string): Promise<void>;
 
   getMessages(): Promise<Message[]>;
   getMessage(id: number): Promise<Message | undefined>;
@@ -94,6 +98,27 @@ export class DatabaseStorage implements IStorage {
   async deleteBlogPost(id: number): Promise<boolean> {
     const result = await db.delete(blogPosts).where(eq(blogPosts.id, id)).returning();
     return result.length > 0;
+  }
+
+  async verifyAdminPassword(password: string): Promise<boolean> {
+    const [setting] = await db.select().from(adminSettings).where(eq(adminSettings.key, "admin_password"));
+    if (!setting) {
+      return password === "admin";
+    }
+    if (setting.value.startsWith("$2")) {
+      return bcrypt.compare(password, setting.value);
+    }
+    return password === setting.value;
+  }
+
+  async setAdminPassword(password: string): Promise<void> {
+    const hashed = await bcrypt.hash(password, 10);
+    const [existing] = await db.select().from(adminSettings).where(eq(adminSettings.key, "admin_password"));
+    if (existing) {
+      await db.update(adminSettings).set({ value: hashed }).where(eq(adminSettings.key, "admin_password"));
+    } else {
+      await db.insert(adminSettings).values({ key: "admin_password", value: hashed });
+    }
   }
 
   async getMessages(): Promise<Message[]> {

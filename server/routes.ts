@@ -136,14 +136,31 @@ export async function registerRoutes(
     res.json({ url });
   });
 
-  // ── Auth (simple) ──
-  app.post("/api/auth/login", (req, res) => {
+  // ── Auth ──
+  app.post("/api/auth/login", async (req, res) => {
     const { password } = req.body;
-    if (password === "admin") {
+    const isValid = await storage.verifyAdminPassword(password);
+    if (isValid) {
       res.json({ success: true });
     } else {
       res.status(401).json({ success: false, message: "Invalid password" });
     }
+  });
+
+  app.post("/api/auth/change-password", async (req, res) => {
+    const { currentPassword, newPassword } = req.body;
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ success: false, message: "Missing fields" });
+    }
+    const isValid = await storage.verifyAdminPassword(currentPassword);
+    if (!isValid) {
+      return res.status(401).json({ success: false, message: "Current password is incorrect" });
+    }
+    if (newPassword.length < 4) {
+      return res.status(400).json({ success: false, message: "Password too short" });
+    }
+    await storage.setAdminPassword(newPassword);
+    res.json({ success: true });
   });
 
   return httpServer;
