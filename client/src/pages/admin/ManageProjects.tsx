@@ -20,10 +20,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2, Upload, Image } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { Project } from "@shared/schema";
 
 type ProjectForm = {
@@ -57,6 +57,24 @@ export default function ManageProjects() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<ProjectForm>(emptyForm);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleImageUpload = async (file: File) => {
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
+      const res = await fetch("/api/upload", { method: "POST", body: formData });
+      if (!res.ok) throw new Error("Upload failed");
+      const { url } = await res.json();
+      setForm(prev => ({ ...prev, image: url }));
+      toast({ title: "تم الرفع", description: "تم رفع الصورة بنجاح" });
+    } catch {
+      toast({ title: "خطأ", description: "فشل رفع الصورة", variant: "destructive" });
+    }
+    setUploading(false);
+  };
 
   const openAdd = () => {
     setEditingId(null);
@@ -233,8 +251,22 @@ export default function ManageProjects() {
               </div>
             </div>
             <div className="space-y-2">
-              <Label>رابط الصورة *</Label>
-              <Input value={form.image} onChange={e => setForm({...form, image: e.target.value})} placeholder="https://example.com/image.jpg" dir="ltr" data-testid="input-project-image" />
+              <Label>الصورة *</Label>
+              <div className="flex gap-3 items-start">
+                <div className="flex-1 space-y-2">
+                  <div className="flex gap-2">
+                    <Input value={form.image} onChange={e => setForm({...form, image: e.target.value})} placeholder="رابط الصورة أو ارفع صورة" dir="ltr" data-testid="input-project-image" className="flex-1" />
+                    <Button type="button" variant="outline" size="icon" disabled={uploading} onClick={() => fileInputRef.current?.click()} data-testid="button-upload-project-image">
+                      <Upload className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) handleImageUpload(f); e.target.value = ""; }} />
+                  {uploading && <p className="text-xs text-muted-foreground">جاري رفع الصورة...</p>}
+                </div>
+                {form.image && (
+                  <img src={form.image} alt="معاينة" className="w-16 h-16 object-cover rounded border" />
+                )}
+              </div>
             </div>
             <div className="space-y-2">
               <Label>التصنيفات (افصل بفاصلة)</Label>

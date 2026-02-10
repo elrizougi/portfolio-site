@@ -20,10 +20,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Plus, Pencil, Trash2 } from "lucide-react";
+import { Plus, Pencil, Trash2, Upload } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import type { BlogPost } from "@shared/schema";
 
 type BlogForm = {
@@ -31,6 +31,7 @@ type BlogForm = {
   titleEn: string;
   excerpt: string;
   excerptEn: string;
+  image: string;
   date: string;
   dateEn: string;
   readTime: string;
@@ -45,6 +46,7 @@ const emptyForm: BlogForm = {
   titleEn: "",
   excerpt: "",
   excerptEn: "",
+  image: "",
   date: "",
   dateEn: "",
   readTime: "",
@@ -61,6 +63,24 @@ export default function ManageBlog() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<BlogForm>(emptyForm);
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
+
+  const handleImageUpload = async (file: File) => {
+    setUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append("image", file);
+      const res = await fetch("/api/upload", { method: "POST", body: formData });
+      if (!res.ok) throw new Error("Upload failed");
+      const { url } = await res.json();
+      setForm(prev => ({ ...prev, image: url }));
+      toast({ title: "تم الرفع", description: "تم رفع الصورة بنجاح" });
+    } catch {
+      toast({ title: "خطأ", description: "فشل رفع الصورة", variant: "destructive" });
+    }
+    setUploading(false);
+  };
 
   const openAdd = () => {
     setEditingId(null);
@@ -75,6 +95,7 @@ export default function ManageBlog() {
       titleEn: post.titleEn,
       excerpt: post.excerpt,
       excerptEn: post.excerptEn,
+      image: post.image || "",
       date: post.date,
       dateEn: post.dateEn,
       readTime: post.readTime,
@@ -98,6 +119,7 @@ export default function ManageBlog() {
         titleEn: form.titleEn,
         excerpt: form.excerpt,
         excerptEn: form.excerptEn,
+        image: form.image || null,
         date: form.date,
         dateEn: form.dateEn,
         readTime: form.readTime,
@@ -231,6 +253,24 @@ export default function ManageBlog() {
               <div className="space-y-2">
                 <Label>المقتطف (إنجليزي) *</Label>
                 <Textarea value={form.excerptEn} onChange={e => setForm({...form, excerptEn: e.target.value})} placeholder="Short excerpt in English" dir="ltr" rows={3} data-testid="input-blog-excerpt-en" />
+              </div>
+            </div>
+            <div className="space-y-2">
+              <Label>صورة المقال</Label>
+              <div className="flex gap-3 items-start">
+                <div className="flex-1 space-y-2">
+                  <div className="flex gap-2">
+                    <Input value={form.image} onChange={e => setForm({...form, image: e.target.value})} placeholder="رابط الصورة أو ارفع صورة" dir="ltr" data-testid="input-blog-image" className="flex-1" />
+                    <Button type="button" variant="outline" size="icon" disabled={uploading} onClick={() => fileInputRef.current?.click()} data-testid="button-upload-blog-image">
+                      <Upload className="h-4 w-4" />
+                    </Button>
+                  </div>
+                  <input ref={fileInputRef} type="file" accept="image/*" className="hidden" onChange={e => { const f = e.target.files?.[0]; if (f) handleImageUpload(f); e.target.value = ""; }} />
+                  {uploading && <p className="text-xs text-muted-foreground">جاري رفع الصورة...</p>}
+                </div>
+                {form.image && (
+                  <img src={form.image} alt="معاينة" className="w-16 h-16 object-cover rounded border" />
+                )}
               </div>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

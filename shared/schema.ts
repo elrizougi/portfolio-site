@@ -28,6 +28,7 @@ export const blogPosts = pgTable("blog_posts", {
   titleEn: text("title_en").notNull(),
   excerpt: text("excerpt").notNull(),
   excerptEn: text("excerpt_en").notNull(),
+  image: text("image"),
   date: text("date").notNull(),
   dateEn: text("date_en").notNull(),
   readTime: text("read_time").notNull(),
