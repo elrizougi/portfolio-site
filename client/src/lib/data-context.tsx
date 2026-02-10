@@ -1,15 +1,17 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from './queryClient';
-import type { Project, BlogPost, Message } from '@shared/schema';
+import type { Project, BlogPost, Message, AboutPage } from '@shared/schema';
 
 interface DataContextType {
   projects: Project[];
   blogPosts: BlogPost[];
   messages: Message[];
+  aboutPage: AboutPage | null;
   isLoadingProjects: boolean;
   isLoadingBlogPosts: boolean;
   isLoadingMessages: boolean;
+  isLoadingAbout: boolean;
   addProject: (project: Omit<Project, 'id'>) => Promise<void>;
   updateProject: (id: number, project: Partial<Omit<Project, 'id'>>) => Promise<void>;
   deleteProject: (id: number) => Promise<void>;
@@ -22,6 +24,7 @@ interface DataContextType {
   isAuthenticated: boolean;
   login: (password: string) => Promise<boolean>;
   logout: () => void;
+  updateAboutPage: (data: Omit<AboutPage, 'id'>) => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<{ success: boolean; message?: string }>;
 }
 
@@ -42,6 +45,10 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
   const { data: messages = [], isLoading: isLoadingMessages } = useQuery<Message[]>({
     queryKey: ['/api/messages'],
     enabled: isAuthenticated,
+  });
+
+  const { data: aboutPage = null, isLoading: isLoadingAbout } = useQuery<AboutPage | null>({
+    queryKey: ['/api/about'],
   });
 
   const addProject = async (project: Omit<Project, 'id'>) => {
@@ -89,6 +96,11 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     queryClient.invalidateQueries({ queryKey: ['/api/messages'] });
   };
 
+  const updateAboutPage = async (data: Omit<AboutPage, 'id'>) => {
+    await apiRequest('PUT', '/api/about', data);
+    queryClient.invalidateQueries({ queryKey: ['/api/about'] });
+  };
+
   const login = async (password: string): Promise<boolean> => {
     try {
       const res = await apiRequest('POST', '/api/auth/login', { password });
@@ -120,9 +132,11 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
       projects,
       blogPosts,
       messages,
+      aboutPage,
       isLoadingProjects,
       isLoadingBlogPosts,
       isLoadingMessages,
+      isLoadingAbout,
       addProject,
       updateProject,
       deleteProject,
@@ -132,6 +146,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
       addMessage,
       markMessageAsRead,
       deleteMessage,
+      updateAboutPage,
       isAuthenticated,
       login,
       logout,

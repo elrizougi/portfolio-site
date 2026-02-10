@@ -2,11 +2,12 @@ import { eq } from "drizzle-orm";
 import { db } from "./db";
 import bcrypt from "bcrypt";
 import {
-  users, projects, blogPosts, messages, adminSettings,
+  users, projects, blogPosts, messages, adminSettings, aboutPage,
   type User, type InsertUser,
   type Project, type InsertProject,
   type BlogPost, type InsertBlogPost,
   type Message, type InsertMessage,
+  type AboutPage, type InsertAboutPage,
 } from "@shared/schema";
 
 export interface IStorage {
@@ -25,6 +26,9 @@ export interface IStorage {
   createBlogPost(post: InsertBlogPost): Promise<BlogPost>;
   updateBlogPost(id: number, post: Partial<InsertBlogPost>): Promise<BlogPost | undefined>;
   deleteBlogPost(id: number): Promise<boolean>;
+
+  getAboutPage(): Promise<AboutPage | undefined>;
+  updateAboutPage(data: InsertAboutPage): Promise<AboutPage>;
 
   verifyAdminPassword(password: string): Promise<boolean>;
   setAdminPassword(password: string): Promise<void>;
@@ -98,6 +102,22 @@ export class DatabaseStorage implements IStorage {
   async deleteBlogPost(id: number): Promise<boolean> {
     const result = await db.delete(blogPosts).where(eq(blogPosts.id, id)).returning();
     return result.length > 0;
+  }
+
+  async getAboutPage(): Promise<AboutPage | undefined> {
+    const [page] = await db.select().from(aboutPage);
+    return page;
+  }
+
+  async updateAboutPage(data: InsertAboutPage): Promise<AboutPage> {
+    const existing = await this.getAboutPage();
+    if (existing) {
+      const [updated] = await db.update(aboutPage).set(data).where(eq(aboutPage.id, existing.id)).returning();
+      return updated;
+    } else {
+      const [created] = await db.insert(aboutPage).values(data).returning();
+      return created;
+    }
   }
 
   async verifyAdminPassword(password: string): Promise<boolean> {

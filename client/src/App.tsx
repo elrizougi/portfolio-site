@@ -20,6 +20,7 @@ import Dashboard from "@/pages/admin/Dashboard";
 import ManageProjects from "@/pages/admin/ManageProjects";
 import ManageBlog from "@/pages/admin/ManageBlog";
 import AdminMessages from "@/pages/admin/AdminMessages";
+import ManageAbout from "@/pages/admin/ManageAbout";
 import AdminSettings from "@/pages/admin/Settings";
 
 function ProtectedRoute({ component: Component, ...rest }: any) {
@@ -52,6 +53,9 @@ function Router() {
       </Route>
       <Route path="/admin/messages">
         <ProtectedRoute component={AdminMessages} />
+      </Route>
+      <Route path="/admin/about">
+        <ProtectedRoute component={ManageAbout} />
       </Route>
       <Route path="/admin/settings">
         <ProtectedRoute component={AdminSettings} />

@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertProjectSchema, insertBlogPostSchema, insertMessageSchema } from "@shared/schema";
+import { insertProjectSchema, insertBlogPostSchema, insertMessageSchema, insertAboutPageSchema } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
 import path from "path";
@@ -123,6 +123,19 @@ export async function registerRoutes(
     const deleted = await storage.deleteMessage(Number(req.params.id));
     if (!deleted) return res.status(404).json({ message: "Message not found" });
     res.json({ message: "Deleted" });
+  });
+
+  // ── About Page ──
+  app.get("/api/about", async (_req, res) => {
+    const page = await storage.getAboutPage();
+    res.json(page || null);
+  });
+
+  app.put("/api/about", async (req, res) => {
+    const parsed = insertAboutPageSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ message: "Invalid data", errors: parsed.error.flatten() });
+    const page = await storage.updateAboutPage(parsed.data);
+    res.json(page);
   });
 
   // ── File Upload ──

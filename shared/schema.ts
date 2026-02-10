@@ -47,6 +47,36 @@ export const adminSettings = pgTable("admin_settings", {
   value: text("value").notNull(),
 });
 
+export const aboutPage = pgTable("about_page", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  titleEn: text("title_en").notNull(),
+  description: text("description").notNull(),
+  descriptionEn: text("description_en").notNull(),
+  whoTitle: text("who_title").notNull(),
+  whoTitleEn: text("who_title_en").notNull(),
+  whoContent: text("who_content").notNull(),
+  whoContentEn: text("who_content_en").notNull(),
+  whyTitle: text("why_title").notNull(),
+  whyTitleEn: text("why_title_en").notNull(),
+  card1Title: text("card1_title").notNull(),
+  card1TitleEn: text("card1_title_en").notNull(),
+  card1Desc: text("card1_desc").notNull(),
+  card1DescEn: text("card1_desc_en").notNull(),
+  card2Title: text("card2_title").notNull(),
+  card2TitleEn: text("card2_title_en").notNull(),
+  card2Desc: text("card2_desc").notNull(),
+  card2DescEn: text("card2_desc_en").notNull(),
+  card3Title: text("card3_title").notNull(),
+  card3TitleEn: text("card3_title_en").notNull(),
+  card3Desc: text("card3_desc").notNull(),
+  card3DescEn: text("card3_desc_en").notNull(),
+  card4Title: text("card4_title").notNull(),
+  card4TitleEn: text("card4_title_en").notNull(),
+  card4Desc: text("card4_desc").notNull(),
+  card4DescEn: text("card4_desc_en").notNull(),
+});
+
 export const messages = pgTable("messages", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
@@ -68,6 +98,10 @@ export const insertProjectSchema = createInsertSchema(projects).omit({
 });
 
 export const insertBlogPostSchema = createInsertSchema(blogPosts).omit({
+  id: true,
+});
+
+export const insertAboutPageSchema = createInsertSchema(aboutPage).omit({
   id: true,
 });
 
@@ -93,6 +127,9 @@ export type Project = typeof projects.$inferSelect;
 
 export type InsertBlogPost = z.infer<typeof insertBlogPostSchema>;
 export type BlogPost = typeof blogPosts.$inferSelect;
+
+export type InsertAboutPage = z.infer<typeof insertAboutPageSchema>;
+export type AboutPage = typeof aboutPage.$inferSelect;
 
 export type InsertMessage = z.infer<typeof insertMessageSchema>;
 export type Message = typeof messages.$inferSelect;
