@@ -19,6 +19,9 @@ export const projects = pgTable("projects", {
   tags: text("tags").array().notNull(),
   demoUrl: text("demo_url"),
   repoUrl: text("repo_url"),
+  filesUrl: text("files_url"),
+  videoUrl: text("video_url"),
+  authorUrl: text("author_url"),
   featured: boolean("featured").default(false).notNull(),
 });
 
