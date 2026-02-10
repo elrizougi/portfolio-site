@@ -41,11 +41,6 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Link href="/contact">
-            <Button variant="default" size="sm" className="mr-4">
-              اطلب عرض سعر
-            </Button>
-          </Link>
         </div>
 
         {/* Mobile Nav */}
@@ -68,9 +63,6 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <Link href="/contact" onClick={() => setIsOpen(false)}>
-                <Button className="mt-4 w-full">اطلب عرض سعر</Button>
-              </Link>
             </div>
           </SheetContent>
         </Sheet>
