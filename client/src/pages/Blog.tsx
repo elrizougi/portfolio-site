@@ -9,14 +9,14 @@ export default function Blog() {
   const { blogPosts } = useData();
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans">
+    <div className="min-h-screen font-sans">
       <Navbar />
       
       <main className="py-20">
         <div className="container px-4 md:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h1 className="text-4xl font-heading font-bold mb-4">{t('nav.blog')}</h1>
-            <p className="text-muted-foreground text-lg">
+            <h1 className="text-4xl font-heading font-bold mb-4 text-white">{t('nav.blog')}</h1>
+            <p className="text-slate-400 text-lg">
               {t('section.blog.subtitle')}
             </p>
           </div>

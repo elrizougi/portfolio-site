@@ -65,7 +65,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="relative min-h-[90vh] flex items-center overflow-hidden" style={{ background: 'linear-gradient(135deg, #0a0a1a 0%, #111132 30%, #0d0d2b 60%, #0a0a1a 100%)' }}>
+    <section className="relative min-h-[90vh] flex items-center overflow-hidden">
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0" />
 
       <div className="absolute top-20 right-[10%] w-72 h-72 bg-indigo-600/10 rounded-full blur-[100px] pointer-events-none" />

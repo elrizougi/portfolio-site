@@ -3,10 +3,8 @@ import Hero from "@/components/Hero";
 import ProjectCard from "@/components/ProjectCard";
 import BlogCard from "@/components/BlogCard";
 import Footer from "@/components/Footer";
-import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
-import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/i18n";
 import { useData } from "@/lib/data-context";
 
@@ -15,26 +13,25 @@ export default function Home() {
   const { projects, blogPosts } = useData();
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
   
-  // Get only the featured projects (first 3 or marked as featured)
   const featuredProjects = projects.filter(p => p.featured).slice(0, 3);
   const latestPosts = blogPosts.slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans">
+    <div className="min-h-screen font-sans">
       <Navbar />
       
       <main>
         <Hero />
         
-        {/* Services Section (Featured Projects) */}
-        <section className="py-20 bg-muted/30">
-          <div className="container px-4 md:px-8">
+        <section className="py-20 relative">
+          <div className="absolute inset-0 bg-indigo-600/[0.03] pointer-events-none" />
+          <div className="container px-4 md:px-8 relative z-10">
             <div className="flex items-center justify-between mb-12">
               <div>
-                <h2 className="text-3xl font-heading font-bold mb-2">{t('section.services.title')}</h2>
-                <p className="text-muted-foreground">{t('section.services.subtitle')}</p>
+                <h2 className="text-3xl font-heading font-bold mb-2 text-white">{t('section.services.title')}</h2>
+                <p className="text-slate-400">{t('section.services.subtitle')}</p>
               </div>
-              <Link href="/projects" className={cn(buttonVariants({ variant: "ghost" }), "hidden sm:flex gap-2")}>
+              <Link href="/projects" className="hidden sm:flex items-center gap-2 text-sm text-indigo-400 hover:text-indigo-300 transition-colors">
                 {t('section.services.viewAll')} <ArrowIcon className="h-4 w-4" />
               </Link>
             </div>
@@ -53,22 +50,21 @@ export default function Home() {
             </div>
             
             <div className="mt-8 text-center sm:hidden">
-              <Link href="/projects" className={cn(buttonVariants({ variant: "outline" }), "w-full")}>
+              <Link href="/projects" className="inline-flex items-center gap-2 text-indigo-400 border border-indigo-500/30 rounded-lg px-6 py-2.5 hover:bg-indigo-500/10 transition-colors">
                 {t('section.services.viewAll')}
               </Link>
             </div>
           </div>
         </section>
         
-        {/* Blog Section */}
         <section className="py-20">
           <div className="container px-4 md:px-8">
             <div className="flex items-center justify-between mb-12">
               <div>
-                <h2 className="text-3xl font-heading font-bold mb-2">{t('section.blog.title')}</h2>
-                <p className="text-muted-foreground">{t('section.blog.subtitle')}</p>
+                <h2 className="text-3xl font-heading font-bold mb-2 text-white">{t('section.blog.title')}</h2>
+                <p className="text-slate-400">{t('section.blog.subtitle')}</p>
               </div>
-              <Link href="/blog" className={cn(buttonVariants({ variant: "ghost" }), "hidden sm:flex gap-2")}>
+              <Link href="/blog" className="hidden sm:flex items-center gap-2 text-sm text-indigo-400 hover:text-indigo-300 transition-colors">
                 {t('section.blog.viewAll')} <ArrowIcon className="h-4 w-4" />
               </Link>
             </div>

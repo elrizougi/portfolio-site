@@ -17,23 +17,23 @@ export default function ProjectCard({ title, description, image, tags, demoUrl, 
   const { t } = useLanguage();
 
   return (
-    <Card className="overflow-hidden border-muted bg-card/50 hover:bg-card transition-colors group">
+    <div className="glass-card rounded-xl overflow-hidden group">
       <div className="aspect-video w-full overflow-hidden relative">
         <img 
           src={image} 
           alt={title} 
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
+        <div className="absolute inset-0 bg-[#0a0a1a]/70 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-4">
           {demoUrl && (
-            <Button size="sm" variant="secondary" asChild>
+            <Button size="sm" className="bg-indigo-600 hover:bg-indigo-500 text-white" asChild>
               <a href={demoUrl} target="_blank" rel="noopener noreferrer">
                 <ExternalLink className="mr-2 h-4 w-4" /> {t('common.view')}
               </a>
             </Button>
           )}
           {repoUrl && (
-            <Button size="sm" variant="secondary" asChild>
+            <Button size="sm" className="bg-slate-700 hover:bg-slate-600 text-white" asChild>
               <a href={repoUrl} target="_blank" rel="noopener noreferrer">
                 <Github className="mr-2 h-4 w-4" /> {t('common.code')}
               </a>
@@ -41,21 +41,21 @@ export default function ProjectCard({ title, description, image, tags, demoUrl, 
           )}
         </div>
       </div>
-      <CardHeader className="pb-2">
-        <h3 className="font-heading text-xl font-bold">{title}</h3>
-      </CardHeader>
-      <CardContent className="pb-4">
-        <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">
+      <div className="p-5 pb-2">
+        <h3 className="font-heading text-xl font-bold text-white">{title}</h3>
+      </div>
+      <div className="px-5 pb-4">
+        <p className="text-slate-400 text-sm leading-relaxed line-clamp-3">
           {description}
         </p>
-      </CardContent>
-      <CardFooter className="flex flex-wrap gap-2 pt-0">
+      </div>
+      <div className="px-5 pb-5 flex flex-wrap gap-2">
         {tags.map((tag) => (
-          <Badge key={tag} variant="secondary" className="font-normal text-xs">
+          <span key={tag} className="text-xs px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-300 border border-indigo-500/20">
             {tag}
-          </Badge>
+          </span>
         ))}
-      </CardFooter>
-    </Card>
+      </div>
+    </div>
   );
 }

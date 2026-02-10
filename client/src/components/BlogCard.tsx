@@ -1,6 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar, Clock, ArrowLeft, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
 
 interface BlogPostProps {
@@ -17,33 +15,29 @@ export default function BlogCard({ id, title, excerpt, date, readTime, category 
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
 
   return (
-    <Card className="group hover:border-primary/50 transition-colors bg-card/50">
-      <CardHeader>
-        <div className="flex items-center justify-between mb-2">
-          <span className="text-xs font-medium text-primary px-2 py-1 rounded-full bg-primary/10">
-            {category}
+    <div className="glass-card rounded-xl p-6 group">
+      <div className="flex items-center justify-between mb-4">
+        <span className="text-xs font-medium text-indigo-300 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20">
+          {category}
+        </span>
+        <div className="flex items-center gap-4 text-xs text-slate-500">
+          <span className="flex items-center gap-1">
+            <Calendar className="h-3 w-3" /> {date}
           </span>
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
-            <span className="flex items-center gap-1">
-              <Calendar className="h-3 w-3" /> {date}
-            </span>
-            <span className="flex items-center gap-1">
-              <Clock className="h-3 w-3" /> {readTime}
-            </span>
-          </div>
+          <span className="flex items-center gap-1">
+            <Clock className="h-3 w-3" /> {readTime}
+          </span>
         </div>
-        <CardTitle className="font-heading text-xl group-hover:text-primary transition-colors">
-          {title}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p className="text-muted-foreground text-sm line-clamp-3 mb-4">
-          {excerpt}
-        </p>
-        <Button variant="link" className="p-0 h-auto text-primary group-hover:underline gap-2">
-          {t('common.readMore')} <ArrowIcon className="h-3 w-3" />
-        </Button>
-      </CardContent>
-    </Card>
+      </div>
+      <h3 className="font-heading text-xl font-bold text-white mb-3 group-hover:text-indigo-400 transition-colors">
+        {title}
+      </h3>
+      <p className="text-slate-400 text-sm line-clamp-3 mb-4">
+        {excerpt}
+      </p>
+      <button className="text-indigo-400 text-sm font-medium flex items-center gap-2 hover:underline group-hover:gap-3 transition-all">
+        {t('common.readMore')} <ArrowIcon className="h-3 w-3" />
+      </button>
+    </div>
   );
 }

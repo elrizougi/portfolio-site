@@ -57,52 +57,51 @@
   --font-mono: 'JetBrains Mono', monospace;
 }
 
-/* Default Dark Theme (Tech Vibe) */
 :root {
-  --background: 224 71% 4%;
-  --foreground: 213 31% 91%;
+  --background: 233 50% 6%;
+  --foreground: 220 20% 90%;
   
-  --card: 224 71% 4%;
-  --card-foreground: 213 31% 91%;
+  --card: 233 40% 10%;
+  --card-foreground: 220 20% 90%;
   
-  --popover: 224 71% 4%;
-  --popover-foreground: 215 20.2% 65.1%;
+  --popover: 233 40% 10%;
+  --popover-foreground: 220 20% 90%;
   
-  --primary: 210 40% 98%;
-  --primary-foreground: 222.2 47.4% 11.2%;
+  --primary: 239 84% 67%;
+  --primary-foreground: 0 0% 100%;
   
-  --secondary: 222.2 47.4% 11.2%;
-  --secondary-foreground: 210 40% 98%;
+  --secondary: 233 35% 14%;
+  --secondary-foreground: 220 20% 85%;
   
-  --muted: 223 47% 11%;
-  --muted-foreground: 215.4 16.3% 56.9%;
+  --muted: 233 30% 12%;
+  --muted-foreground: 220 15% 55%;
   
-  --accent: 216 34% 17%;
-  --accent-foreground: 210 40% 98%;
+  --accent: 270 60% 55%;
+  --accent-foreground: 0 0% 100%;
   
-  --destructive: 0 63% 31%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive: 0 63% 45%;
+  --destructive-foreground: 0 0% 100%;
   
-  --border: 216 34% 17%;
-  --input: 216 34% 17%;
-  --ring: 216 34% 17%;
+  --border: 233 25% 16%;
+  --input: 233 25% 16%;
+  --ring: 239 84% 67%;
   
   --radius: 0.5rem;
   
-  --chart-1: 220 70% 50%;
-  --chart-2: 160 60% 45%;
-  --chart-3: 30 80% 55%;
-  --chart-4: 280 65% 60%;
-  --chart-5: 340 75% 55%;
+  --chart-1: 239 84% 67%;
+  --chart-2: 270 60% 55%;
+  --chart-3: 330 70% 60%;
+  --chart-4: 190 80% 50%;
+  --chart-5: 160 60% 45%;
   
-  --sidebar: 224 71% 4%;
-  --sidebar-foreground: 240 5.3% 26.1%;
-  --sidebar-primary: 240 5.9% 10%;
-  --sidebar-primary-foreground: 0 0% 98%;
-  --sidebar-accent: 240 4.8% 95.9%;
-  --sidebar-accent-foreground: 240 5.9% 10%;
-  --sidebar-border: 220 13% 91%;
-  --sidebar-ring: 217.2 91.2% 59.8%;
+  --sidebar: 233 50% 6%;
+  --sidebar-foreground: 220 20% 90%;
+  --sidebar-primary: 239 84% 67%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 233 35% 14%;
+  --sidebar-accent-foreground: 220 20% 85%;
+  --sidebar-border: 233 25% 16%;
+  --sidebar-ring: 239 84% 67%;
 }
 
 @layer base {
@@ -110,7 +109,11 @@
     @apply border-border;
   }
   body {
-    @apply font-sans antialiased bg-background text-foreground;
+    @apply font-sans antialiased;
+    background: linear-gradient(135deg, #0a0a1a 0%, #111132 30%, #0d0d2b 60%, #0a0a1a 100%);
+    background-attachment: fixed;
+    color: hsl(var(--foreground));
+    min-height: 100vh;
   }
 }
 
@@ -180,4 +183,18 @@
 @keyframes ping-slow {
   0%, 100% { opacity: 0.4; transform: scale(1); }
   50% { opacity: 1; transform: scale(1.5); }
+}
+
+/* Glass card effect */
+.glass-card {
+  background: rgba(17, 17, 50, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(99, 102, 241, 0.1);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(99, 102, 241, 0.25);
+  background: rgba(17, 17, 50, 0.8);
+  box-shadow: 0 0 30px rgba(99, 102, 241, 0.08);
 }
