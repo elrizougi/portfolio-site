@@ -138,7 +138,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-16 max-w-2xl mx-auto">
           {[
             { icon: BarChart3, value: '+50', label: isRTL ? 'مشروع منجز' : 'Completed Projects', color: 'text-indigo-400' },
-            { icon: Database, value: '+10', label: isRTL ? 'سنوات خبرة' : 'Years Experience', color: 'text-purple-400' },
+            { icon: Database, value: '+15', label: isRTL ? 'سنوات خبرة' : 'Years Experience', color: 'text-purple-400' },
             { icon: TrendingUp, value: '+30', label: isRTL ? 'عميل راضٍ' : 'Happy Clients', color: 'text-pink-400' },
           ].map((stat, i) => (
             <div key={i} className="flex flex-col items-center gap-2 bg-slate-800/40 backdrop-blur-sm border border-slate-700/40 rounded-xl px-6 py-4 hover:border-indigo-500/30 transition-colors" data-testid={`stat-card-${i}`}>
