@@ -20,7 +20,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Plus, Pencil, Trash2, Upload, Image } from "lucide-react";
+import { Plus, Pencil, Trash2, Upload, Image, Download, Video, UserCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 import { useState, useRef } from "react";
@@ -35,6 +35,9 @@ type ProjectForm = {
   tags: string;
   demoUrl: string;
   repoUrl: string;
+  filesUrl: string;
+  videoUrl: string;
+  authorUrl: string;
   featured: boolean;
 };
 
@@ -47,6 +50,9 @@ const emptyForm: ProjectForm = {
   tags: "",
   demoUrl: "",
   repoUrl: "",
+  filesUrl: "",
+  videoUrl: "",
+  authorUrl: "",
   featured: false,
 };
 
@@ -93,6 +99,9 @@ export default function ManageProjects() {
       tags: project.tags.join(", "),
       demoUrl: project.demoUrl || "",
       repoUrl: project.repoUrl || "",
+      filesUrl: project.filesUrl || "",
+      videoUrl: project.videoUrl || "",
+      authorUrl: project.authorUrl || "",
       featured: project.featured,
     });
     setDialogOpen(true);
@@ -114,6 +123,9 @@ export default function ManageProjects() {
         tags: form.tags.split(",").map(t => t.trim()).filter(Boolean),
         demoUrl: form.demoUrl || null,
         repoUrl: form.repoUrl || null,
+        filesUrl: form.filesUrl || null,
+        videoUrl: form.videoUrl || null,
+        authorUrl: form.authorUrl || null,
         featured: form.featured,
       };
       if (editingId !== null) {
@@ -280,6 +292,20 @@ export default function ManageProjects() {
               <div className="space-y-2">
                 <Label>رابط الكود</Label>
                 <Input value={form.repoUrl} onChange={e => setForm({...form, repoUrl: e.target.value})} placeholder="https://github.com/..." dir="ltr" data-testid="input-project-repo" />
+              </div>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div className="space-y-2">
+                <Label className="flex items-center gap-1"><Download className="h-3.5 w-3.5" /> رابط تحميل الملفات</Label>
+                <Input value={form.filesUrl} onChange={e => setForm({...form, filesUrl: e.target.value})} placeholder="https://drive.google.com/..." dir="ltr" data-testid="input-project-files" />
+              </div>
+              <div className="space-y-2">
+                <Label className="flex items-center gap-1"><Video className="h-3.5 w-3.5" /> رابط الفيديو التعليمي</Label>
+                <Input value={form.videoUrl} onChange={e => setForm({...form, videoUrl: e.target.value})} placeholder="https://youtube.com/..." dir="ltr" data-testid="input-project-video" />
+              </div>
+              <div className="space-y-2">
+                <Label className="flex items-center gap-1"><UserCircle className="h-3.5 w-3.5" /> رابط عن الكاتب</Label>
+                <Input value={form.authorUrl} onChange={e => setForm({...form, authorUrl: e.target.value})} placeholder="https://..." dir="ltr" data-testid="input-project-author" />
               </div>
             </div>
             <div className="flex items-center gap-3">
