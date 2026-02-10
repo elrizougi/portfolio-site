@@ -7,12 +7,12 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { Link } from "wouter";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { projects } from "@/data/projects";
-import { blogPosts } from "@/data/blog-posts";
 import { useLanguage } from "@/lib/i18n";
+import { useData } from "@/lib/data-context";
 
 export default function Home() {
   const { t, language, isRTL } = useLanguage();
+  const { projects, blogPosts } = useData();
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
   
   // Get only the featured projects (first 3 or marked as featured)

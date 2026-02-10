@@ -1,11 +1,12 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ProjectCard from "@/components/ProjectCard";
-import { projects } from "@/data/projects";
 import { useLanguage } from "@/lib/i18n";
+import { useData } from "@/lib/data-context";
 
 export default function Projects() {
   const { t, language } = useLanguage();
+  const { projects } = useData();
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">

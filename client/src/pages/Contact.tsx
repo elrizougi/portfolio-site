@@ -25,6 +25,7 @@ import Footer from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
+import { useData } from "@/lib/data-context";
 
 const formSchema = z.object({
   name: z.string().min(2),
@@ -36,6 +37,7 @@ const formSchema = z.object({
 export default function Contact() {
   const { toast } = useToast();
   const { t } = useLanguage();
+  const { addMessage } = useData();
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -47,7 +49,7 @@ export default function Contact() {
   });
 
   function onSubmit(values: z.infer<typeof formSchema>) {
-    console.log(values);
+    addMessage(values);
     toast({
       title: t('contact.success'),
       description: t('contact.success.desc'),

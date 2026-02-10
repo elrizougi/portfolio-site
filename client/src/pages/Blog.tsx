@@ -1,11 +1,12 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BlogCard from "@/components/BlogCard";
-import { blogPosts } from "@/data/blog-posts";
 import { useLanguage } from "@/lib/i18n";
+import { useData } from "@/lib/data-context";
 
 export default function Blog() {
   const { t, language } = useLanguage();
+  const { blogPosts } = useData();
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">

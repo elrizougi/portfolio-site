@@ -1,9 +1,10 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Redirect } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { LanguageProvider } from "@/lib/i18n";
+import { DataProvider, useData } from "@/lib/data-context";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import Projects from "@/pages/Projects";
@@ -11,14 +12,43 @@ import Blog from "@/pages/Blog";
 import Resume from "@/pages/Resume";
 import Contact from "@/pages/Contact";
 
+// Admin Pages
+import AdminLogin from "@/pages/admin/AdminLogin";
+import Dashboard from "@/pages/admin/Dashboard";
+import ManageProjects from "@/pages/admin/ManageProjects";
+import ManageBlog from "@/pages/admin/ManageBlog";
+import AdminMessages from "@/pages/admin/AdminMessages";
+
+function ProtectedRoute({ component: Component, ...rest }: any) {
+  const { isAuthenticated } = useData();
+  return isAuthenticated ? <Component {...rest} /> : <Redirect to="/admin" />;
+}
+
 function Router() {
   return (
     <Switch>
+      {/* Public Routes */}
       <Route path="/" component={Home} />
       <Route path="/projects" component={Projects} />
       <Route path="/blog" component={Blog} />
       <Route path="/resume" component={Resume} />
       <Route path="/contact" component={Contact} />
+
+      {/* Admin Routes */}
+      <Route path="/admin" component={AdminLogin} />
+      <Route path="/admin/dashboard">
+        <ProtectedRoute component={Dashboard} />
+      </Route>
+      <Route path="/admin/projects">
+        <ProtectedRoute component={ManageProjects} />
+      </Route>
+      <Route path="/admin/blog">
+        <ProtectedRoute component={ManageBlog} />
+      </Route>
+      <Route path="/admin/messages">
+        <ProtectedRoute component={AdminMessages} />
+      </Route>
+
       <Route component={NotFound} />
     </Switch>
   );
@@ -27,12 +57,14 @@ function Router() {
 function App() {
   return (
     <LanguageProvider>
-      <QueryClientProvider client={queryClient}>
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
-      </QueryClientProvider>
+      <DataProvider>
+        <QueryClientProvider client={queryClient}>
+          <TooltipProvider>
+            <Toaster />
+            <Router />
+          </TooltipProvider>
+        </QueryClientProvider>
+      </DataProvider>
     </LanguageProvider>
   );
 }
