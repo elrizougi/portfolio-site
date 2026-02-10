@@ -1,6 +1,6 @@
 import { Link, useLocation } from "wouter";
 import { cn } from "@/lib/utils";
-import { Menu, X, Code2, FileText, User, Briefcase, Home } from "lucide-react";
+import { Menu, X, Code2, FileText, User, Briefcase, Home, Mail } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -11,9 +11,10 @@ export default function Navbar() {
 
   const links = [
     { href: "/", label: "الرئيسية", icon: Home },
-    { href: "/projects", label: "المشاريع", icon: Code2 },
+    { href: "/projects", label: "الخدمات", icon: Code2 },
     { href: "/blog", label: "المدونة", icon: FileText },
-    { href: "/resume", label: "السيرة الذاتية", icon: Briefcase },
+    { href: "/resume", label: "من نحن", icon: User },
+    { href: "/contact", label: "تواصل معنا", icon: Mail },
   ];
 
   return (
@@ -22,9 +23,9 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center space-x-2 space-x-reverse cursor-pointer">
           <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-lg font-heading">م</span>
+            <span className="text-primary-foreground font-bold text-lg font-heading">A</span>
           </div>
-          <span className="font-heading font-bold text-xl hidden sm:inline-block">محفظة أعمالي</span>
+          <span className="font-heading font-bold text-xl hidden sm:inline-block">Analyzeforce</span>
         </Link>
 
         {/* Desktop Nav */}
@@ -40,9 +41,11 @@ export default function Navbar() {
               {link.label}
             </Link>
           ))}
-          <Button variant="default" size="sm" className="mr-4">
-            تواصل معي
-          </Button>
+          <Link href="/contact">
+            <Button variant="default" size="sm" className="mr-4">
+              اطلب عرض سعر
+            </Button>
+          </Link>
         </div>
 
         {/* Mobile Nav */}
@@ -65,7 +68,9 @@ export default function Navbar() {
                   {link.label}
                 </Link>
               ))}
-              <Button className="mt-4 w-full">تواصل معي</Button>
+              <Link href="/contact" onClick={() => setIsOpen(false)}>
+                <Button className="mt-4 w-full">اطلب عرض سعر</Button>
+              </Link>
             </div>
           </SheetContent>
         </Sheet>
