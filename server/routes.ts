@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertProjectSchema, insertBlogPostSchema, insertMessageSchema, insertAboutPageSchema, insertAboutCardSchema } from "@shared/schema";
+import { insertProjectSchema, insertBlogPostSchema, insertMessageSchema, insertAboutPageSchema, insertAboutCardSchema, insertSocialLinkSchema } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
 import path from "path";
@@ -160,6 +160,31 @@ export async function registerRoutes(
   app.delete("/api/about-cards/:id", async (req, res) => {
     const deleted = await storage.deleteAboutCard(Number(req.params.id));
     if (!deleted) return res.status(404).json({ message: "Card not found" });
+    res.json({ message: "Deleted" });
+  });
+
+  // ── Social Links ──
+  app.get("/api/social-links", async (_req, res) => {
+    const links = await storage.getSocialLinks();
+    res.json(links);
+  });
+
+  app.post("/api/social-links", async (req, res) => {
+    const parsed = insertSocialLinkSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ message: "Invalid data", errors: parsed.error.flatten() });
+    const link = await storage.createSocialLink(parsed.data);
+    res.status(201).json(link);
+  });
+
+  app.patch("/api/social-links/:id", async (req, res) => {
+    const updated = await storage.updateSocialLink(Number(req.params.id), req.body);
+    if (!updated) return res.status(404).json({ message: "Link not found" });
+    res.json(updated);
+  });
+
+  app.delete("/api/social-links/:id", async (req, res) => {
+    const deleted = await storage.deleteSocialLink(Number(req.params.id));
+    if (!deleted) return res.status(404).json({ message: "Link not found" });
     res.json({ message: "Deleted" });
   });
 

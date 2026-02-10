@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from './queryClient';
-import type { Project, BlogPost, Message, AboutPage, AboutCard } from '@shared/schema';
+import type { Project, BlogPost, Message, AboutPage, AboutCard, SocialLink } from '@shared/schema';
 
 interface DataContextType {
   projects: Project[];
@@ -9,6 +9,7 @@ interface DataContextType {
   messages: Message[];
   aboutPage: AboutPage | null;
   aboutCards: AboutCard[];
+  socialLinks: SocialLink[];
   isLoadingProjects: boolean;
   isLoadingBlogPosts: boolean;
   isLoadingMessages: boolean;
@@ -29,6 +30,9 @@ interface DataContextType {
   addAboutCard: (card: Omit<AboutCard, 'id'>) => Promise<void>;
   updateAboutCard: (id: number, card: Partial<Omit<AboutCard, 'id'>>) => Promise<void>;
   deleteAboutCard: (id: number) => Promise<void>;
+  addSocialLink: (link: Omit<SocialLink, 'id'>) => Promise<void>;
+  updateSocialLink: (id: number, data: Partial<Omit<SocialLink, 'id'>>) => Promise<void>;
+  deleteSocialLink: (id: number) => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<{ success: boolean; message?: string }>;
 }
 
@@ -57,6 +61,10 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
 
   const { data: aboutCards = [] } = useQuery<AboutCard[]>({
     queryKey: ['/api/about-cards'],
+  });
+
+  const { data: socialLinks = [] } = useQuery<SocialLink[]>({
+    queryKey: ['/api/social-links'],
   });
 
   const addProject = async (project: Omit<Project, 'id'>) => {
@@ -124,6 +132,21 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     queryClient.invalidateQueries({ queryKey: ['/api/about-cards'] });
   };
 
+  const addSocialLink = async (link: Omit<SocialLink, 'id'>) => {
+    await apiRequest('POST', '/api/social-links', link);
+    queryClient.invalidateQueries({ queryKey: ['/api/social-links'] });
+  };
+
+  const updateSocialLink = async (id: number, data: Partial<Omit<SocialLink, 'id'>>) => {
+    await apiRequest('PATCH', `/api/social-links/${id}`, data);
+    queryClient.invalidateQueries({ queryKey: ['/api/social-links'] });
+  };
+
+  const deleteSocialLink = async (id: number) => {
+    await apiRequest('DELETE', `/api/social-links/${id}`);
+    queryClient.invalidateQueries({ queryKey: ['/api/social-links'] });
+  };
+
   const login = async (password: string): Promise<boolean> => {
     try {
       const res = await apiRequest('POST', '/api/auth/login', { password });
@@ -157,6 +180,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
       messages,
       aboutPage,
       aboutCards,
+      socialLinks,
       isLoadingProjects,
       isLoadingBlogPosts,
       isLoadingMessages,
@@ -174,6 +198,9 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
       addAboutCard,
       updateAboutCard,
       deleteAboutCard,
+      addSocialLink,
+      updateSocialLink,
+      deleteSocialLink,
       isAuthenticated,
       login,
       logout,

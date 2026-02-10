@@ -70,6 +70,14 @@ export const aboutCards = pgTable("about_cards", {
   sortOrder: integer("sort_order").default(0).notNull(),
 });
 
+export const socialLinks = pgTable("social_links", {
+  id: serial("id").primaryKey(),
+  platform: text("platform").notNull(),
+  url: text("url").notNull(),
+  visible: boolean("visible").default(true).notNull(),
+  sortOrder: integer("sort_order").default(0).notNull(),
+});
+
 export const messages = pgTable("messages", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
@@ -108,6 +116,10 @@ export const insertMessageSchema = createInsertSchema(messages).omit({
   createdAt: true,
 });
 
+export const insertSocialLinkSchema = createInsertSchema(socialLinks).omit({
+  id: true,
+});
+
 export const insertAdminSettingsSchema = createInsertSchema(adminSettings).omit({
   id: true,
 });
@@ -130,6 +142,9 @@ export type AboutPage = typeof aboutPage.$inferSelect;
 
 export type InsertAboutCard = z.infer<typeof insertAboutCardSchema>;
 export type AboutCard = typeof aboutCards.$inferSelect;
+
+export type InsertSocialLink = z.infer<typeof insertSocialLinkSchema>;
+export type SocialLink = typeof socialLinks.$inferSelect;
 
 export type InsertMessage = z.infer<typeof insertMessageSchema>;
 export type Message = typeof messages.$inferSelect;

@@ -2,13 +2,14 @@ import { eq, asc } from "drizzle-orm";
 import { db } from "./db";
 import bcrypt from "bcrypt";
 import {
-  users, projects, blogPosts, messages, adminSettings, aboutPage, aboutCards,
+  users, projects, blogPosts, messages, adminSettings, aboutPage, aboutCards, socialLinks,
   type User, type InsertUser,
   type Project, type InsertProject,
   type BlogPost, type InsertBlogPost,
   type Message, type InsertMessage,
   type AboutPage, type InsertAboutPage,
   type AboutCard, type InsertAboutCard,
+  type SocialLink, type InsertSocialLink,
 } from "@shared/schema";
 
 export interface IStorage {
@@ -34,6 +35,11 @@ export interface IStorage {
   createAboutCard(card: InsertAboutCard): Promise<AboutCard>;
   updateAboutCard(id: number, card: Partial<InsertAboutCard>): Promise<AboutCard | undefined>;
   deleteAboutCard(id: number): Promise<boolean>;
+
+  getSocialLinks(): Promise<SocialLink[]>;
+  createSocialLink(link: InsertSocialLink): Promise<SocialLink>;
+  updateSocialLink(id: number, data: Partial<InsertSocialLink>): Promise<SocialLink | undefined>;
+  deleteSocialLink(id: number): Promise<boolean>;
 
   verifyAdminPassword(password: string): Promise<boolean>;
   setAdminPassword(password: string): Promise<void>;
@@ -141,6 +147,25 @@ export class DatabaseStorage implements IStorage {
 
   async deleteAboutCard(id: number): Promise<boolean> {
     const result = await db.delete(aboutCards).where(eq(aboutCards.id, id)).returning();
+    return result.length > 0;
+  }
+
+  async getSocialLinks(): Promise<SocialLink[]> {
+    return db.select().from(socialLinks).orderBy(asc(socialLinks.sortOrder));
+  }
+
+  async createSocialLink(link: InsertSocialLink): Promise<SocialLink> {
+    const [created] = await db.insert(socialLinks).values(link).returning();
+    return created;
+  }
+
+  async updateSocialLink(id: number, data: Partial<InsertSocialLink>): Promise<SocialLink | undefined> {
+    const [updated] = await db.update(socialLinks).set(data).where(eq(socialLinks.id, id)).returning();
+    return updated;
+  }
+
+  async deleteSocialLink(id: number): Promise<boolean> {
+    const result = await db.delete(socialLinks).where(eq(socialLinks.id, id)).returning();
     return result.length > 0;
   }
 
