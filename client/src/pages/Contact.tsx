@@ -24,24 +24,18 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 const formSchema = z.object({
-  name: z.string().min(2, {
-    message: "يجب أن يحتوي الاسم على حرفين على الأقل.",
-  }),
-  email: z.string().email({
-    message: "يرجى إدخال بريد إلكتروني صحيح.",
-  }),
-  purpose: z.string({
-    required_error: "يرجى اختيار غرض التواصل.",
-  }),
-  message: z.string().min(10, {
-    message: "يجب أن تحتوي الرسالة على 10 أحرف على الأقل.",
-  }),
+  name: z.string().min(2),
+  email: z.string().email(),
+  purpose: z.string(),
+  message: z.string().min(10),
 });
 
 export default function Contact() {
   const { toast } = useToast();
+  const { t } = useLanguage();
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -55,8 +49,8 @@ export default function Contact() {
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     toast({
-      title: "تم إرسال رسالتك بنجاح! 🎉",
-      description: "شكراً لتواصلك معنا. سنقوم بالرد عليك في أقرب وقت ممكن.",
+      title: t('contact.success'),
+      description: t('contact.success.desc'),
     });
     form.reset();
   }
@@ -68,9 +62,9 @@ export default function Contact() {
       <main className="py-20">
         <div className="container px-4 md:px-8 max-w-5xl mx-auto">
           <div className="text-center mb-12">
-            <h1 className="text-4xl font-heading font-bold mb-4">تواصل معنا</h1>
+            <h1 className="text-4xl font-heading font-bold mb-4">{t('contact.title')}</h1>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              نحن هنا لمساعدتك. سواء كان لديك استفسار، أو ترغب في بدء مشروع جديد، أو تبحث عن فرصة عمل، لا تتردد في التواصل معنا.
+              {t('contact.description')}
             </p>
           </div>
 
@@ -79,9 +73,9 @@ export default function Contact() {
             <div className="lg:col-span-1 space-y-6">
               <Card className="bg-primary text-primary-foreground border-none">
                 <CardHeader>
-                  <CardTitle className="text-xl font-heading">معلومات الاتصال</CardTitle>
+                  <CardTitle className="text-xl font-heading">{t('contact.info')}</CardTitle>
                   <CardDescription className="text-primary-foreground/80">
-                    يمكنك أيضاً التواصل معنا مباشرة عبر القنوات التالية:
+                    {t('contact.info.desc')}
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-6">
@@ -90,7 +84,7 @@ export default function Contact() {
                       <Mail className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium opacity-80">البريد الإلكتروني</p>
+                      <p className="text-sm font-medium opacity-80">{t('contact.label.email')}</p>
                       <p className="font-semibold">contact@analyzeforce.com</p>
                     </div>
                   </div>
@@ -100,7 +94,7 @@ export default function Contact() {
                       <Phone className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium opacity-80">الهاتف</p>
+                      <p className="text-sm font-medium opacity-80">Phone</p>
                       <p className="font-semibold" dir="ltr">+20 123 456 7890</p>
                     </div>
                   </div>
@@ -110,8 +104,8 @@ export default function Contact() {
                       <MapPin className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-medium opacity-80">الموقع</p>
-                      <p className="font-semibold">القاهرة، مصر</p>
+                      <p className="text-sm font-medium opacity-80">Location</p>
+                      <p className="font-semibold">Cairo, Egypt</p>
                     </div>
                   </div>
                 </CardContent>
@@ -122,9 +116,9 @@ export default function Contact() {
             <div className="lg:col-span-2">
               <Card>
                 <CardHeader>
-                  <CardTitle className="font-heading">أرسل لنا رسالة</CardTitle>
+                  <CardTitle className="font-heading">{t('contact.form.title')}</CardTitle>
                   <CardDescription>
-                    املأ النموذج أدناه وسنقوم بالرد عليك خلال 24 ساعة عمل.
+                    {t('contact.form.desc')}
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
@@ -136,9 +130,9 @@ export default function Contact() {
                           name="name"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>الاسم الكامل</FormLabel>
+                              <FormLabel>{t('contact.label.name')}</FormLabel>
                               <FormControl>
-                                <Input placeholder="أدخل اسمك هنا" {...field} />
+                                <Input placeholder={t('contact.placeholder.name')} {...field} />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -150,7 +144,7 @@ export default function Contact() {
                           name="email"
                           render={({ field }) => (
                             <FormItem>
-                              <FormLabel>البريد الإلكتروني</FormLabel>
+                              <FormLabel>{t('contact.label.email')}</FormLabel>
                               <FormControl>
                                 <Input placeholder="name@example.com" {...field} />
                               </FormControl>
@@ -165,19 +159,19 @@ export default function Contact() {
                         name="purpose"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>غرض التواصل</FormLabel>
+                            <FormLabel>{t('contact.label.purpose')}</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger>
-                                  <SelectValue placeholder="اختر سبب التواصل" />
+                                  <SelectValue placeholder={t('contact.placeholder.purpose')} />
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                <SelectItem value="project">طلب مشروع جديد</SelectItem>
-                                <SelectItem value="hiring">توظيف / فرصة عمل</SelectItem>
-                                <SelectItem value="consultation">استشارة تقنية</SelectItem>
-                                <SelectItem value="partnership">شراكة أعمال</SelectItem>
-                                <SelectItem value="other">استفسار عام</SelectItem>
+                                <SelectItem value="project">{t('contact.purpose.project')}</SelectItem>
+                                <SelectItem value="hiring">{t('contact.purpose.hiring')}</SelectItem>
+                                <SelectItem value="consultation">{t('contact.purpose.consultation')}</SelectItem>
+                                <SelectItem value="partnership">{t('contact.purpose.partnership')}</SelectItem>
+                                <SelectItem value="other">{t('contact.purpose.other')}</SelectItem>
                               </SelectContent>
                             </Select>
                             <FormMessage />
@@ -190,10 +184,10 @@ export default function Contact() {
                         name="message"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>الرسالة</FormLabel>
+                            <FormLabel>{t('contact.label.message')}</FormLabel>
                             <FormControl>
                               <Textarea 
-                                placeholder="اكتب تفاصيل رسالتك هنا..." 
+                                placeholder={t('contact.placeholder.message')} 
                                 className="min-h-[150px] resize-none" 
                                 {...field} 
                               />
@@ -204,7 +198,7 @@ export default function Contact() {
                       />
 
                       <Button type="submit" size="lg" className="w-full sm:w-auto gap-2">
-                        إرسال الرسالة <Send className="h-4 w-4" />
+                        {t('contact.submit')} <Send className="h-4 w-4" />
                       </Button>
                     </form>
                   </Form>

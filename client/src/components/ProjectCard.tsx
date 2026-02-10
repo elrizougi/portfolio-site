@@ -2,6 +2,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Github } from "lucide-react";
+import { useLanguage } from "@/lib/i18n";
 
 interface ProjectProps {
   title: string;
@@ -13,6 +14,8 @@ interface ProjectProps {
 }
 
 export default function ProjectCard({ title, description, image, tags, demoUrl, repoUrl }: ProjectProps) {
+  const { t } = useLanguage();
+
   return (
     <Card className="overflow-hidden border-muted bg-card/50 hover:bg-card transition-colors group">
       <div className="aspect-video w-full overflow-hidden relative">
@@ -25,14 +28,14 @@ export default function ProjectCard({ title, description, image, tags, demoUrl, 
           {demoUrl && (
             <Button size="sm" variant="secondary" asChild>
               <a href={demoUrl} target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="mr-2 h-4 w-4" /> معاينة
+                <ExternalLink className="mr-2 h-4 w-4" /> {t('common.view')}
               </a>
             </Button>
           )}
           {repoUrl && (
             <Button size="sm" variant="secondary" asChild>
               <a href={repoUrl} target="_blank" rel="noopener noreferrer">
-                <Github className="mr-2 h-4 w-4" /> كود
+                <Github className="mr-2 h-4 w-4" /> {t('common.code')}
               </a>
             </Button>
           )}

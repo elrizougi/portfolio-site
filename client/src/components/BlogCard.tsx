@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Calendar, Clock, ArrowLeft } from "lucide-react";
+import { Calendar, Clock, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "wouter";
+import { useLanguage } from "@/lib/i18n";
 
 interface BlogPostProps {
   id: string;
@@ -13,6 +13,9 @@ interface BlogPostProps {
 }
 
 export default function BlogCard({ id, title, excerpt, date, readTime, category }: BlogPostProps) {
+  const { t, isRTL } = useLanguage();
+  const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
+
   return (
     <Card className="group hover:border-primary/50 transition-colors bg-card/50">
       <CardHeader>
@@ -37,8 +40,8 @@ export default function BlogCard({ id, title, excerpt, date, readTime, category 
         <p className="text-muted-foreground text-sm line-clamp-3 mb-4">
           {excerpt}
         </p>
-        <Button variant="link" className="p-0 h-auto text-primary group-hover:underline">
-          اقرأ المزيد <ArrowLeft className="mr-2 h-3 w-3" />
+        <Button variant="link" className="p-0 h-auto text-primary group-hover:underline gap-2">
+          {t('common.readMore')} <ArrowIcon className="h-3 w-3" />
         </Button>
       </CardContent>
     </Card>
