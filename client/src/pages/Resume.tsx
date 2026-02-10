@@ -1,12 +1,15 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Users, Code2, LineChart, Award, CheckCircle2 } from "lucide-react";
+import { Users, Code2, LineChart, Award, CheckCircle2, Star } from "lucide-react";
 import { useLanguage } from "@/lib/i18n";
 import { useData } from "@/lib/data-context";
 
+const cardIcons = [Users, LineChart, Code2, Award, Star, CheckCircle2];
+const cardColors = ['text-indigo-400', 'text-purple-400', 'text-pink-400', 'text-cyan-400', 'text-emerald-400', 'text-amber-400'];
+
 export default function Resume() {
   const { t, language } = useLanguage();
-  const { aboutPage } = useData();
+  const { aboutPage, aboutCards } = useData();
   const isAr = language === 'ar';
 
   const title = aboutPage ? (isAr ? aboutPage.title : aboutPage.titleEn) : t('about.title');
@@ -15,17 +18,19 @@ export default function Resume() {
   const whoContent = aboutPage ? (isAr ? aboutPage.whoContent : aboutPage.whoContentEn) : t('about.who.content');
   const whyTitle = aboutPage ? (isAr ? aboutPage.whyTitle : aboutPage.whyTitleEn) : t('about.why.title');
 
-  const cards = aboutPage ? [
-    { icon: Users, title: isAr ? aboutPage.card1Title : aboutPage.card1TitleEn, desc: isAr ? aboutPage.card1Desc : aboutPage.card1DescEn, color: 'text-indigo-400' },
-    { icon: LineChart, title: isAr ? aboutPage.card2Title : aboutPage.card2TitleEn, desc: isAr ? aboutPage.card2Desc : aboutPage.card2DescEn, color: 'text-purple-400' },
-    { icon: Code2, title: isAr ? aboutPage.card3Title : aboutPage.card3TitleEn, desc: isAr ? aboutPage.card3Desc : aboutPage.card3DescEn, color: 'text-pink-400' },
-    { icon: Award, title: isAr ? aboutPage.card4Title : aboutPage.card4TitleEn, desc: isAr ? aboutPage.card4Desc : aboutPage.card4DescEn, color: 'text-cyan-400' },
-  ] : [
-    { icon: Users, title: t('about.card.professionals'), desc: t('about.card.professionals.desc'), color: 'text-indigo-400' },
-    { icon: LineChart, title: t('about.card.cost'), desc: t('about.card.cost.desc'), color: 'text-purple-400' },
-    { icon: Code2, title: t('about.card.targeted'), desc: t('about.card.targeted.desc'), color: 'text-pink-400' },
-    { icon: Award, title: t('about.card.deadlines'), desc: t('about.card.deadlines.desc'), color: 'text-cyan-400' },
-  ];
+  const cards = aboutCards.length > 0
+    ? aboutCards.map((card, i) => ({
+        icon: cardIcons[i % cardIcons.length],
+        title: isAr ? card.title : card.titleEn,
+        desc: isAr ? card.description : card.descriptionEn,
+        color: cardColors[i % cardColors.length],
+      }))
+    : [
+        { icon: Users, title: t('about.card.professionals'), desc: t('about.card.professionals.desc'), color: 'text-indigo-400' },
+        { icon: LineChart, title: t('about.card.cost'), desc: t('about.card.cost.desc'), color: 'text-purple-400' },
+        { icon: Code2, title: t('about.card.targeted'), desc: t('about.card.targeted.desc'), color: 'text-pink-400' },
+        { icon: Award, title: t('about.card.deadlines'), desc: t('about.card.deadlines.desc'), color: 'text-cyan-400' },
+      ];
 
   return (
     <div className="min-h-screen font-sans">

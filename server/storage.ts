@@ -1,13 +1,14 @@
-import { eq } from "drizzle-orm";
+import { eq, asc } from "drizzle-orm";
 import { db } from "./db";
 import bcrypt from "bcrypt";
 import {
-  users, projects, blogPosts, messages, adminSettings, aboutPage,
+  users, projects, blogPosts, messages, adminSettings, aboutPage, aboutCards,
   type User, type InsertUser,
   type Project, type InsertProject,
   type BlogPost, type InsertBlogPost,
   type Message, type InsertMessage,
   type AboutPage, type InsertAboutPage,
+  type AboutCard, type InsertAboutCard,
 } from "@shared/schema";
 
 export interface IStorage {
@@ -29,6 +30,10 @@ export interface IStorage {
 
   getAboutPage(): Promise<AboutPage | undefined>;
   updateAboutPage(data: InsertAboutPage): Promise<AboutPage>;
+  getAboutCards(): Promise<AboutCard[]>;
+  createAboutCard(card: InsertAboutCard): Promise<AboutCard>;
+  updateAboutCard(id: number, card: Partial<InsertAboutCard>): Promise<AboutCard | undefined>;
+  deleteAboutCard(id: number): Promise<boolean>;
 
   verifyAdminPassword(password: string): Promise<boolean>;
   setAdminPassword(password: string): Promise<void>;
@@ -118,6 +123,25 @@ export class DatabaseStorage implements IStorage {
       const [created] = await db.insert(aboutPage).values(data).returning();
       return created;
     }
+  }
+
+  async getAboutCards(): Promise<AboutCard[]> {
+    return db.select().from(aboutCards).orderBy(asc(aboutCards.sortOrder));
+  }
+
+  async createAboutCard(card: InsertAboutCard): Promise<AboutCard> {
+    const [created] = await db.insert(aboutCards).values(card).returning();
+    return created;
+  }
+
+  async updateAboutCard(id: number, data: Partial<InsertAboutCard>): Promise<AboutCard | undefined> {
+    const [updated] = await db.update(aboutCards).set(data).where(eq(aboutCards.id, id)).returning();
+    return updated;
+  }
+
+  async deleteAboutCard(id: number): Promise<boolean> {
+    const result = await db.delete(aboutCards).where(eq(aboutCards.id, id)).returning();
+    return result.length > 0;
   }
 
   async verifyAdminPassword(password: string): Promise<boolean> {

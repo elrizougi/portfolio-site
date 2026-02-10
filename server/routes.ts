@@ -1,7 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertProjectSchema, insertBlogPostSchema, insertMessageSchema, insertAboutPageSchema } from "@shared/schema";
+import { insertProjectSchema, insertBlogPostSchema, insertMessageSchema, insertAboutPageSchema, insertAboutCardSchema } from "@shared/schema";
 import { z } from "zod";
 import multer from "multer";
 import path from "path";
@@ -136,6 +136,31 @@ export async function registerRoutes(
     if (!parsed.success) return res.status(400).json({ message: "Invalid data", errors: parsed.error.flatten() });
     const page = await storage.updateAboutPage(parsed.data);
     res.json(page);
+  });
+
+  // ── About Cards ──
+  app.get("/api/about-cards", async (_req, res) => {
+    const cards = await storage.getAboutCards();
+    res.json(cards);
+  });
+
+  app.post("/api/about-cards", async (req, res) => {
+    const parsed = insertAboutCardSchema.safeParse(req.body);
+    if (!parsed.success) return res.status(400).json({ message: "Invalid data", errors: parsed.error.flatten() });
+    const card = await storage.createAboutCard(parsed.data);
+    res.status(201).json(card);
+  });
+
+  app.patch("/api/about-cards/:id", async (req, res) => {
+    const updated = await storage.updateAboutCard(Number(req.params.id), req.body);
+    if (!updated) return res.status(404).json({ message: "Card not found" });
+    res.json(updated);
+  });
+
+  app.delete("/api/about-cards/:id", async (req, res) => {
+    const deleted = await storage.deleteAboutCard(Number(req.params.id));
+    if (!deleted) return res.status(404).json({ message: "Card not found" });
+    res.json({ message: "Deleted" });
   });
 
   // ── File Upload ──

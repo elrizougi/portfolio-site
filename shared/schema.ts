@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, boolean, timestamp, serial } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, boolean, timestamp, serial, integer } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -59,22 +59,15 @@ export const aboutPage = pgTable("about_page", {
   whoContentEn: text("who_content_en").notNull(),
   whyTitle: text("why_title").notNull(),
   whyTitleEn: text("why_title_en").notNull(),
-  card1Title: text("card1_title").notNull(),
-  card1TitleEn: text("card1_title_en").notNull(),
-  card1Desc: text("card1_desc").notNull(),
-  card1DescEn: text("card1_desc_en").notNull(),
-  card2Title: text("card2_title").notNull(),
-  card2TitleEn: text("card2_title_en").notNull(),
-  card2Desc: text("card2_desc").notNull(),
-  card2DescEn: text("card2_desc_en").notNull(),
-  card3Title: text("card3_title").notNull(),
-  card3TitleEn: text("card3_title_en").notNull(),
-  card3Desc: text("card3_desc").notNull(),
-  card3DescEn: text("card3_desc_en").notNull(),
-  card4Title: text("card4_title").notNull(),
-  card4TitleEn: text("card4_title_en").notNull(),
-  card4Desc: text("card4_desc").notNull(),
-  card4DescEn: text("card4_desc_en").notNull(),
+});
+
+export const aboutCards = pgTable("about_cards", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  titleEn: text("title_en").notNull(),
+  description: text("description").notNull(),
+  descriptionEn: text("description_en").notNull(),
+  sortOrder: integer("sort_order").default(0).notNull(),
 });
 
 export const messages = pgTable("messages", {
@@ -105,6 +98,10 @@ export const insertAboutPageSchema = createInsertSchema(aboutPage).omit({
   id: true,
 });
 
+export const insertAboutCardSchema = createInsertSchema(aboutCards).omit({
+  id: true,
+});
+
 export const insertMessageSchema = createInsertSchema(messages).omit({
   id: true,
   read: true,
@@ -130,6 +127,9 @@ export type BlogPost = typeof blogPosts.$inferSelect;
 
 export type InsertAboutPage = z.infer<typeof insertAboutPageSchema>;
 export type AboutPage = typeof aboutPage.$inferSelect;
+
+export type InsertAboutCard = z.infer<typeof insertAboutCardSchema>;
+export type AboutCard = typeof aboutCards.$inferSelect;
 
 export type InsertMessage = z.infer<typeof insertMessageSchema>;
 export type Message = typeof messages.$inferSelect;

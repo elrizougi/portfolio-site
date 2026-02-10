@@ -1,13 +1,14 @@
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiRequest } from './queryClient';
-import type { Project, BlogPost, Message, AboutPage } from '@shared/schema';
+import type { Project, BlogPost, Message, AboutPage, AboutCard } from '@shared/schema';
 
 interface DataContextType {
   projects: Project[];
   blogPosts: BlogPost[];
   messages: Message[];
   aboutPage: AboutPage | null;
+  aboutCards: AboutCard[];
   isLoadingProjects: boolean;
   isLoadingBlogPosts: boolean;
   isLoadingMessages: boolean;
@@ -25,6 +26,9 @@ interface DataContextType {
   login: (password: string) => Promise<boolean>;
   logout: () => void;
   updateAboutPage: (data: Omit<AboutPage, 'id'>) => Promise<void>;
+  addAboutCard: (card: Omit<AboutCard, 'id'>) => Promise<void>;
+  updateAboutCard: (id: number, card: Partial<Omit<AboutCard, 'id'>>) => Promise<void>;
+  deleteAboutCard: (id: number) => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<{ success: boolean; message?: string }>;
 }
 
@@ -49,6 +53,10 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
 
   const { data: aboutPage = null, isLoading: isLoadingAbout } = useQuery<AboutPage | null>({
     queryKey: ['/api/about'],
+  });
+
+  const { data: aboutCards = [] } = useQuery<AboutCard[]>({
+    queryKey: ['/api/about-cards'],
   });
 
   const addProject = async (project: Omit<Project, 'id'>) => {
@@ -101,6 +109,21 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     queryClient.invalidateQueries({ queryKey: ['/api/about'] });
   };
 
+  const addAboutCard = async (card: Omit<AboutCard, 'id'>) => {
+    await apiRequest('POST', '/api/about-cards', card);
+    queryClient.invalidateQueries({ queryKey: ['/api/about-cards'] });
+  };
+
+  const updateAboutCard = async (id: number, data: Partial<Omit<AboutCard, 'id'>>) => {
+    await apiRequest('PATCH', `/api/about-cards/${id}`, data);
+    queryClient.invalidateQueries({ queryKey: ['/api/about-cards'] });
+  };
+
+  const deleteAboutCard = async (id: number) => {
+    await apiRequest('DELETE', `/api/about-cards/${id}`);
+    queryClient.invalidateQueries({ queryKey: ['/api/about-cards'] });
+  };
+
   const login = async (password: string): Promise<boolean> => {
     try {
       const res = await apiRequest('POST', '/api/auth/login', { password });
@@ -133,6 +156,7 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
       blogPosts,
       messages,
       aboutPage,
+      aboutCards,
       isLoadingProjects,
       isLoadingBlogPosts,
       isLoadingMessages,
@@ -147,6 +171,9 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
       markMessageAsRead,
       deleteMessage,
       updateAboutPage,
+      addAboutCard,
+      updateAboutCard,
+      deleteAboutCard,
       isAuthenticated,
       login,
       logout,
