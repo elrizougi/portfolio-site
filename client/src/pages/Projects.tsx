@@ -11,9 +11,9 @@ export default function Projects() {
       <main className="py-20">
         <div className="container px-4 md:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h1 className="text-4xl font-heading font-bold mb-4">أعمالي ومشاريعي</h1>
+            <h1 className="text-4xl font-heading font-bold mb-4">خدماتنا وحلولنا</h1>
             <p className="text-muted-foreground text-lg">
-              مجموعة مختارة من المشاريع التي قمت بتنفيذها. تغطي هذه المشاريع مجالات مختلفة من تطوير الويب وتطبيقات الهاتف.
+              نقدم مجموعة شاملة من خدمات البيانات المصممة لتمكين مؤسستك من اتخاذ قرارات أفضل.
             </p>
           </div>
           

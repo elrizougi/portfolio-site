@@ -10,55 +10,55 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: "منصة التعليم الإلكتروني",
-    description: "منصة تعليمية متكاملة تتيح للمدرسين إنشاء دورات وللطلاب متابعتها مع نظام اختبارات متقدم.",
-    image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
-    tags: ["React", "Node.js", "MongoDB", "Socket.io"],
+    title: "تمثيل البيانات بصرياً (Data Visualization)",
+    description: "تحويل البيانات إلى قصص مرئية جذابة لتحسين الفهم واتخاذ القرارات الاستراتيجية. نساعدك على رؤية الصورة الكاملة.",
+    image: "https://analyzeforce.com/wp-content/uploads/2025/02/data-visualization-150x150.png",
+    tags: ["Tableau", "Power BI", "D3.js"],
     demoUrl: "#",
     repoUrl: "#",
     featured: true
   },
   {
-    title: "تطبيق إدارة المهام",
-    description: "تطبيق إنتاجية يساعد الفرق على تنظيم مهامهم ومشاريعهم بكفاءة عالية مع دعم العمل الجماعي.",
-    image: "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
-    tags: ["Next.js", "TypeScript", "Tailwind", "Supabase"],
+    title: "ذكاء الأعمال (Business Intelligence)",
+    description: "إنشاء رؤى ذات مغزى من خلال لوحات معلومات تفاعلية ورسوم بيانية ديناميكية تجمع بين البيانات التاريخية والمعلومات الفورية.",
+    image: "https://analyzeforce.com/wp-content/uploads/2025/02/artificial-intelligence-1-300x300-1-150x150.png",
+    tags: ["Analytics", "Reporting", "Dashboards"],
     demoUrl: "#",
     repoUrl: "#",
     featured: true
   },
   {
-    title: "لوحة تحكم تحليل البيانات",
-    description: "لوحة تحكم تفاعلية تعرض تحليلات البيانات في الوقت الفعلي باستخدام رسوم بيانية متقدمة.",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
-    tags: ["Vue.js", "D3.js", "Firebase", "Python"],
+    title: "التحليلات المتقدمة (Advanced Analytics)",
+    description: "استخدام أدوات إحصائية معقدة للكشف عن رؤى عميقة، مما يؤدي إلى أحكام أكثر استنارة وإجراءات استراتيجية دقيقة.",
+    image: "https://analyzeforce.com/wp-content/uploads/2025/02/data-150x150.png",
+    tags: ["Statistics", "Predictive Modeling", "AI"],
     demoUrl: "#",
     repoUrl: "#",
     featured: true
   },
   {
-    title: "متجر إلكتروني متكامل",
-    description: "متجر إلكتروني حديث يدعم بوابات الدفع المتعددة وإدارة المخزون وتتبع الطلبات.",
-    image: "https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
-    tags: ["Shopify", "Liquid", "JavaScript", "SCSS"],
+    title: "البيانات الضخمة (Big Data)",
+    description: "إدارة مجموعات البيانات الكبيرة بمرونة، والاستفادة من البيانات الضخمة لإنشاء حلول مؤسسية ذات مغزى وتعتمد على البيانات.",
+    image: "https://analyzeforce.com/wp-content/uploads/2025/02/big-data-300x300-1-150x150.png",
+    tags: ["Hadoop", "Spark", "Cloud Data"],
+    demoUrl: "#",
+    repoUrl: "#",
+    featured: true
+  },
+  {
+    title: "استراتيجية وهيكلة البيانات",
+    description: "إنشاء أطر بيانات مخصصة تدعم تحليلاتك، وتضمن بنية قابلة للتطوير وفعالة للنمو المستقبلي.",
+    image: "https://analyzeforce.com/wp-content/uploads/2025/02/strategy-150x150.png",
+    tags: ["Data Architecture", "Strategy", "Scalability"],
     demoUrl: "#",
     repoUrl: "#",
     featured: false
   },
   {
-    title: "تطبيق محادثة فوري",
-    description: "تطبيق دردشة آمن ومشفر يتيح التواصل الفوري بين المستخدمين ومشاركة الملفات.",
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
-    tags: ["Flutter", "Dart", "Firebase", "WebRTC"],
-    demoUrl: "#",
-    repoUrl: "#",
-    featured: false
-  },
-  {
-    title: "موقع شركة عقارية",
-    description: "موقع تعريفي لشركة عقارية مع نظام بحث متقدم عن العقارات وعرض الصور بتقنية 360 درجة.",
-    image: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80",
-    tags: ["WordPress", "PHP", "jQuery", "MySQL"],
+    title: "حكومة البيانات (Data Governance)",
+    description: "تطوير وتنفيذ قواعد لضمان أمن البيانات وجودتها والامتثال للوائح طوال دورة حياة البيانات بأكملها.",
+    image: "https://analyzeforce.com/wp-content/uploads/2025/02/data-security-150x150.png",
+    tags: ["Security", "Compliance", "Quality"],
     demoUrl: "#",
     repoUrl: "#",
     featured: false
