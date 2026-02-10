@@ -2,7 +2,7 @@ import { Link, useLocation } from "wouter";
 import { useData } from "@/lib/data-context";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, FileText, Code2, Mail, LogOut, Menu } from "lucide-react";
+import { LayoutDashboard, FileText, Code2, Mail, LogOut, Menu, Settings } from "lucide-react";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { useState } from "react";
 
@@ -21,6 +21,7 @@ export default function AdminLayout({ children, title }: AdminLayoutProps) {
     { href: "/admin/projects", label: "إدارة الخدمات", icon: Code2 },
     { href: "/admin/blog", label: "إدارة المدونة", icon: FileText },
     { href: "/admin/messages", label: "الرسائل", icon: Mail },
+    { href: "/admin/settings", label: "الإعدادات", icon: Settings },
   ];
 
   const handleLogout = () => {

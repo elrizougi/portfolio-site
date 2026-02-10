@@ -20,6 +20,7 @@ import Dashboard from "@/pages/admin/Dashboard";
 import ManageProjects from "@/pages/admin/ManageProjects";
 import ManageBlog from "@/pages/admin/ManageBlog";
 import AdminMessages from "@/pages/admin/AdminMessages";
+import AdminSettings from "@/pages/admin/Settings";
 
 function ProtectedRoute({ component: Component, ...rest }: any) {
   const { isAuthenticated } = useData();
@@ -51,6 +52,9 @@ function Router() {
       </Route>
       <Route path="/admin/messages">
         <ProtectedRoute component={AdminMessages} />
+      </Route>
+      <Route path="/admin/settings">
+        <ProtectedRoute component={AdminSettings} />
       </Route>
 
       <Route component={NotFound} />
