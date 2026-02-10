@@ -82,7 +82,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-sm font-medium opacity-80">{t('contact.label.email')}</p>
-                      <p className="font-semibold">contact@justtechnic.com</p>
+                      <p className="font-semibold">elrizougi@gmail.com</p>
                     </div>
                   </div>
                   
@@ -92,7 +92,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-sm font-medium opacity-80">Phone</p>
-                      <p className="font-semibold" dir="ltr">+20 123 456 7890</p>
+                      <p className="font-semibold" dir="ltr">+966 550 593 554</p>
                     </div>
                   </div>
                   
@@ -102,7 +102,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <p className="text-sm font-medium opacity-80">Location</p>
-                      <p className="font-semibold">Cairo, Egypt</p>
+                      <p className="font-semibold">Riyadh, Saudi Arabia</p>
                     </div>
                   </div>
                 </div>
