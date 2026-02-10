@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, boolean, timestamp, serial } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -9,10 +9,73 @@ export const users = pgTable("users", {
   password: text("password").notNull(),
 });
 
+export const projects = pgTable("projects", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  titleEn: text("title_en").notNull(),
+  description: text("description").notNull(),
+  descriptionEn: text("description_en").notNull(),
+  image: text("image").notNull(),
+  tags: text("tags").array().notNull(),
+  demoUrl: text("demo_url"),
+  repoUrl: text("repo_url"),
+  featured: boolean("featured").default(false).notNull(),
+});
+
+export const blogPosts = pgTable("blog_posts", {
+  id: serial("id").primaryKey(),
+  title: text("title").notNull(),
+  titleEn: text("title_en").notNull(),
+  excerpt: text("excerpt").notNull(),
+  excerptEn: text("excerpt_en").notNull(),
+  date: text("date").notNull(),
+  dateEn: text("date_en").notNull(),
+  readTime: text("read_time").notNull(),
+  readTimeEn: text("read_time_en").notNull(),
+  category: text("category").notNull(),
+  categoryEn: text("category_en").notNull(),
+  featured: boolean("featured").default(false).notNull(),
+});
+
+export const messages = pgTable("messages", {
+  id: serial("id").primaryKey(),
+  name: text("name").notNull(),
+  email: text("email").notNull(),
+  purpose: text("purpose").notNull(),
+  message: text("message").notNull(),
+  read: boolean("read").default(false).notNull(),
+  createdAt: timestamp("created_at").defaultNow().notNull(),
+});
+
+// Insert schemas
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
 });
 
+export const insertProjectSchema = createInsertSchema(projects).omit({
+  id: true,
+});
+
+export const insertBlogPostSchema = createInsertSchema(blogPosts).omit({
+  id: true,
+});
+
+export const insertMessageSchema = createInsertSchema(messages).omit({
+  id: true,
+  read: true,
+  createdAt: true,
+});
+
+// Types
 export type InsertUser = z.infer<typeof insertUserSchema>;
 export type User = typeof users.$inferSelect;
+
+export type InsertProject = z.infer<typeof insertProjectSchema>;
+export type Project = typeof projects.$inferSelect;
+
+export type InsertBlogPost = z.infer<typeof insertBlogPostSchema>;
+export type BlogPost = typeof blogPosts.$inferSelect;
+
+export type InsertMessage = z.infer<typeof insertMessageSchema>;
+export type Message = typeof messages.$inferSelect;
