@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/lib/i18n";
 
 interface BlogPostProps {
-  id: string;
+  id: number;
   title: string;
   excerpt: string;
   date: string;

@@ -10,17 +10,17 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Plus, Pencil, Trash2, Eye } from "lucide-react";
+import { Plus, Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 
 export default function ManageProjects() {
-  const { projects, deleteProject } = useData();
+  const { projects, deleteProject, isLoadingProjects } = useData();
   const { toast } = useToast();
 
-  const handleDelete = (index: number) => {
+  const handleDelete = async (id: number) => {
     if (confirm("هل أنت متأكد من حذف هذه الخدمة؟")) {
-      deleteProject(index);
+      await deleteProject(id);
       toast({
         title: "تم الحذف",
         description: "تم حذف الخدمة بنجاح",
@@ -28,11 +28,19 @@ export default function ManageProjects() {
     }
   };
 
+  if (isLoadingProjects) {
+    return (
+      <AdminLayout title="إدارة الخدمات">
+        <div className="text-center py-20 text-muted-foreground">جاري التحميل...</div>
+      </AdminLayout>
+    );
+  }
+
   return (
     <AdminLayout title="إدارة الخدمات">
       <div className="flex justify-between items-center mb-6">
         <p className="text-muted-foreground">قم بإدارة الخدمات والمشاريع المعروضة في الموقع</p>
-        <Button className="gap-2">
+        <Button className="gap-2" data-testid="button-add-project">
           <Plus className="h-4 w-4" /> إضافة خدمة جديدة
         </Button>
       </div>
@@ -53,8 +61,8 @@ export default function ManageProjects() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {projects.map((project, index) => (
-                <TableRow key={index}>
+              {projects.map((project) => (
+                <TableRow key={project.id} data-testid={`row-project-${project.id}`}>
                   <TableCell>
                     <img src={project.image} alt={project.title} className="w-12 h-8 object-cover rounded" />
                   </TableCell>
@@ -78,14 +86,15 @@ export default function ManageProjects() {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-blue-500">
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-blue-500" data-testid={`button-edit-project-${project.id}`}>
                         <Pencil className="h-4 w-4" />
                       </Button>
                       <Button 
                         variant="ghost" 
                         size="icon" 
                         className="h-8 w-8 text-red-500"
-                        onClick={() => handleDelete(index)}
+                        onClick={() => handleDelete(project.id)}
+                        data-testid={`button-delete-project-${project.id}`}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>

@@ -57,14 +57,14 @@ function Router() {
 function App() {
   return (
     <LanguageProvider>
-      <DataProvider>
-        <QueryClientProvider client={queryClient}>
+      <QueryClientProvider client={queryClient}>
+        <DataProvider>
           <TooltipProvider>
             <Toaster />
             <Router />
           </TooltipProvider>
-        </QueryClientProvider>
-      </DataProvider>
+        </DataProvider>
+      </QueryClientProvider>
     </LanguageProvider>
   );
 }

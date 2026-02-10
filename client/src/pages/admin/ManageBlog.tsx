@@ -15,12 +15,12 @@ import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
 
 export default function ManageBlog() {
-  const { blogPosts, deleteBlogPost } = useData();
+  const { blogPosts, deleteBlogPost, isLoadingBlogPosts } = useData();
   const { toast } = useToast();
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: number) => {
     if (confirm("هل أنت متأكد من حذف هذا المقال؟")) {
-      deleteBlogPost(id);
+      await deleteBlogPost(id);
       toast({
         title: "تم الحذف",
         description: "تم حذف المقال بنجاح",
@@ -28,11 +28,19 @@ export default function ManageBlog() {
     }
   };
 
+  if (isLoadingBlogPosts) {
+    return (
+      <AdminLayout title="إدارة المدونة">
+        <div className="text-center py-20 text-muted-foreground">جاري التحميل...</div>
+      </AdminLayout>
+    );
+  }
+
   return (
     <AdminLayout title="إدارة المدونة">
       <div className="flex justify-between items-center mb-6">
         <p className="text-muted-foreground">قم بإدارة المقالات والمحتوى المنشور في المدونة</p>
-        <Button className="gap-2">
+        <Button className="gap-2" data-testid="button-add-blog">
           <Plus className="h-4 w-4" /> كتابة مقال جديد
         </Button>
       </div>
@@ -54,7 +62,7 @@ export default function ManageBlog() {
             </TableHeader>
             <TableBody>
               {blogPosts.map((post) => (
-                <TableRow key={post.id}>
+                <TableRow key={post.id} data-testid={`row-blog-${post.id}`}>
                   <TableCell className="font-medium max-w-[300px] truncate" title={post.title}>
                     {post.title}
                   </TableCell>
@@ -71,7 +79,7 @@ export default function ManageBlog() {
                   </TableCell>
                   <TableCell>
                     <div className="flex items-center gap-2">
-                      <Button variant="ghost" size="icon" className="h-8 w-8 text-blue-500">
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-blue-500" data-testid={`button-edit-blog-${post.id}`}>
                         <Pencil className="h-4 w-4" />
                       </Button>
                       <Button 
@@ -79,6 +87,7 @@ export default function ManageBlog() {
                         size="icon" 
                         className="h-8 w-8 text-red-500"
                         onClick={() => handleDelete(post.id)}
+                        data-testid={`button-delete-blog-${post.id}`}
                       >
                         <Trash2 className="h-4 w-4" />
                       </Button>

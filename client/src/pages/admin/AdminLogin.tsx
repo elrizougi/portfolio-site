@@ -10,15 +10,17 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function AdminLogin() {
   const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
   const { login } = useData();
   const [, setLocation] = useLocation();
   const { toast } = useToast();
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Simple mock password
-    if (password === "admin") {
-      login();
+    setIsLoading(true);
+    const success = await login(password);
+    setIsLoading(false);
+    if (success) {
       setLocation("/admin/dashboard");
       toast({
         title: "تم تسجيل الدخول بنجاح",
@@ -27,7 +29,7 @@ export default function AdminLogin() {
     } else {
       toast({
         title: "خطأ في تسجيل الدخول",
-        description: "كلمة المرور غير صحيحة (جرب admin)",
+        description: "كلمة المرور غير صحيحة",
         variant: "destructive",
       });
     }
@@ -53,14 +55,12 @@ export default function AdminLogin() {
                 placeholder="••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
+                data-testid="input-password"
               />
             </div>
-            <Button type="submit" className="w-full">
-              دخول
+            <Button type="submit" className="w-full" disabled={isLoading} data-testid="button-login">
+              {isLoading ? "جاري التحقق..." : "دخول"}
             </Button>
-            <p className="text-xs text-center text-muted-foreground mt-4">
-              ملحوظة: كلمة المرور للتجربة هي <strong>admin</strong>
-            </p>
           </form>
         </CardContent>
       </Card>
