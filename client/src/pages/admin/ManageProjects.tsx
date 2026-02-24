@@ -20,9 +20,10 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { Plus, Pencil, Trash2, Upload, Image, Download, Video, UserCircle } from "lucide-react";
+import { Plus, Pencil, Trash2, Upload, Image, Download, Video, UserCircle, Loader2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
+import { useUpload } from "@/hooks/use-upload";
 import { useState, useRef } from "react";
 import type { Project } from "@shared/schema";
 
@@ -63,23 +64,19 @@ export default function ManageProjects() {
   const [editingId, setEditingId] = useState<number | null>(null);
   const [form, setForm] = useState<ProjectForm>(emptyForm);
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const { uploadFile, isUploading: uploading } = useUpload({
+    onSuccess: (response) => {
+      setForm(prev => ({ ...prev, image: response.objectPath }));
+      toast({ title: "تم الرفع", description: "تم رفع الصورة بنجاح" });
+    },
+    onError: () => {
+      toast({ title: "خطأ", description: "فشل رفع الصورة", variant: "destructive" });
+    },
+  });
 
   const handleImageUpload = async (file: File) => {
-    setUploading(true);
-    try {
-      const formData = new FormData();
-      formData.append("image", file);
-      const res = await fetch("/api/upload", { method: "POST", body: formData });
-      if (!res.ok) throw new Error("Upload failed");
-      const { url } = await res.json();
-      setForm(prev => ({ ...prev, image: url }));
-      toast({ title: "تم الرفع", description: "تم رفع الصورة بنجاح" });
-    } catch {
-      toast({ title: "خطأ", description: "فشل رفع الصورة", variant: "destructive" });
-    }
-    setUploading(false);
+    await uploadFile(file);
   };
 
   const openAdd = () => {
