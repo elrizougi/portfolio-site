@@ -34,6 +34,9 @@ interface DataContextType {
   updateSocialLink: (id: number, data: Partial<Omit<SocialLink, 'id'>>) => Promise<void>;
   deleteSocialLink: (id: number) => Promise<void>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<{ success: boolean; message?: string }>;
+  cvUrl: string | null;
+  isLoadingCv: boolean;
+  updateCvUrl: (url: string) => Promise<void>;
 }
 
 const DataContext = createContext<DataContextType | undefined>(undefined);
@@ -65,6 +68,10 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
 
   const { data: socialLinks = [] } = useQuery<SocialLink[]>({
     queryKey: ['/api/social-links'],
+  });
+
+  const { data: cvData, isLoading: isLoadingCv } = useQuery<{ value: string | null }>({
+    queryKey: ['/api/settings/cv_url'],
   });
 
   const addProject = async (project: Omit<Project, 'id'>) => {
@@ -147,6 +154,11 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
     queryClient.invalidateQueries({ queryKey: ['/api/social-links'] });
   };
 
+  const updateCvUrl = async (url: string) => {
+    await apiRequest('PUT', '/api/settings/cv_url', { value: url });
+    queryClient.invalidateQueries({ queryKey: ['/api/settings/cv_url'] });
+  };
+
   const login = async (password: string): Promise<boolean> => {
     try {
       const res = await apiRequest('POST', '/api/auth/login', { password });
@@ -204,7 +216,10 @@ export const DataProvider = ({ children }: { children: ReactNode }) => {
       isAuthenticated,
       login,
       logout,
-      changePassword
+      changePassword,
+      cvUrl: cvData?.value ?? null,
+      isLoadingCv,
+      updateCvUrl
     }}>
       {children}
     </DataContext.Provider>

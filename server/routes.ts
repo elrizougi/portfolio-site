@@ -165,6 +165,29 @@ export async function registerRoutes(
   // ── File Upload (Object Storage) ──
   registerObjectStorageRoutes(app);
 
+  // ── Settings (CV, etc.) ──
+  const allowedSettingsKeys = ["cv_url"];
+
+  app.get("/api/settings/:key", async (req, res) => {
+    const { key } = req.params;
+    if (!allowedSettingsKeys.includes(key)) {
+      return res.status(400).json({ message: "Invalid setting key" });
+    }
+    const value = await storage.getSetting(key);
+    res.json({ value });
+  });
+
+  app.put("/api/settings/:key", async (req, res) => {
+    const { key } = req.params;
+    if (!allowedSettingsKeys.includes(key)) {
+      return res.status(400).json({ message: "Invalid setting key" });
+    }
+    const { value } = req.body;
+    if (value === undefined) return res.status(400).json({ message: "Missing value" });
+    await storage.setSetting(key, value);
+    res.json({ success: true });
+  });
+
   // ── Auth ──
   app.post("/api/auth/login", async (req, res) => {
     const { password } = req.body;

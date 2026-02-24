@@ -44,6 +44,9 @@ export interface IStorage {
   verifyAdminPassword(password: string): Promise<boolean>;
   setAdminPassword(password: string): Promise<void>;
 
+  getSetting(key: string): Promise<string | null>;
+  setSetting(key: string, value: string): Promise<void>;
+
   getMessages(): Promise<Message[]>;
   getMessage(id: number): Promise<Message | undefined>;
   createMessage(message: InsertMessage): Promise<Message>;
@@ -187,6 +190,20 @@ export class DatabaseStorage implements IStorage {
       await db.update(adminSettings).set({ value: hashed }).where(eq(adminSettings.key, "admin_password"));
     } else {
       await db.insert(adminSettings).values({ key: "admin_password", value: hashed });
+    }
+  }
+
+  async getSetting(key: string): Promise<string | null> {
+    const [setting] = await db.select().from(adminSettings).where(eq(adminSettings.key, key));
+    return setting?.value ?? null;
+  }
+
+  async setSetting(key: string, value: string): Promise<void> {
+    const [existing] = await db.select().from(adminSettings).where(eq(adminSettings.key, key));
+    if (existing) {
+      await db.update(adminSettings).set({ value }).where(eq(adminSettings.key, key));
+    } else {
+      await db.insert(adminSettings).values({ key, value });
     }
   }
 

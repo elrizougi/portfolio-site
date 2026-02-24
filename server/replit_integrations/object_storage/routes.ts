@@ -45,17 +45,17 @@ export function registerObjectStorageRoutes(app: Express): void {
         });
       }
 
-      const allowedTypes = ["image/jpeg", "image/png", "image/gif", "image/webp", "image/svg+xml"];
+      const allowedTypes = ["image/jpeg", "image/png", "image/gif", "image/webp", "image/svg+xml", "application/pdf"];
       if (contentType && !allowedTypes.includes(contentType)) {
         return res.status(400).json({
-          error: "Only image files are allowed (jpg, png, gif, webp, svg)",
+          error: "Only image and PDF files are allowed",
         });
       }
 
-      const maxSize = 5 * 1024 * 1024;
+      const maxSize = 10 * 1024 * 1024;
       if (size && size > maxSize) {
         return res.status(400).json({
-          error: "File size exceeds 5MB limit",
+          error: "File size exceeds 10MB limit",
         });
       }
 

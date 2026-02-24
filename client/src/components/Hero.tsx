@@ -1,13 +1,15 @@
-import { ArrowLeft, ArrowRight, BarChart3, Database, TrendingUp } from "lucide-react";
+import { ArrowLeft, ArrowRight, BarChart3, Database, TrendingUp, Download } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { Link } from "wouter";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/lib/i18n";
+import { useData } from "@/lib/data-context";
 import { useEffect, useRef } from "react";
 import profileImg from "@assets/DSC04282_1770699506280.png";
 
 export default function Hero() {
   const { t, language, isRTL } = useLanguage();
+  const { cvUrl } = useData();
   const ArrowIcon = isRTL ? ArrowLeft : ArrowRight;
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -103,6 +105,19 @@ export default function Hero() {
               >
                 {t('hero.cta.secondary')}
               </Link>
+              {cvUrl && cvUrl.length > 0 && (
+                <a
+                  href={cvUrl}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg px-8 py-3 font-semibold text-slate-300 transition-all duration-300 border border-emerald-600/50 hover:border-emerald-500/50 hover:text-white hover:bg-emerald-500/10 backdrop-blur-sm"
+                  data-testid="button-download-cv"
+                >
+                  <Download className="h-4 w-4" />
+                  {isRTL ? 'تحميل السيرة الذاتية' : 'Download CV'}
+                </a>
+              )}
             </div>
           </div>
 

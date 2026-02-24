@@ -1,14 +1,15 @@
 import AdminLayout from "@/components/admin/AdminLayout";
 import { useData } from "@/lib/data-context";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { KeyRound, Plus, Trash2, Eye, EyeOff, Share2 } from "lucide-react";
+import { KeyRound, Plus, Trash2, Eye, EyeOff, Share2, FileText, Upload, Loader2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
-import { useState } from "react";
+import { useUpload } from "@/hooks/use-upload";
+import { useState, useRef } from "react";
 
 const PLATFORMS = [
   { value: "github", label: "GitHub" },
@@ -26,7 +27,7 @@ const PLATFORMS = [
 ];
 
 export default function Settings() {
-  const { changePassword, socialLinks, addSocialLink, updateSocialLink, deleteSocialLink } = useData();
+  const { changePassword, socialLinks, addSocialLink, updateSocialLink, deleteSocialLink, cvUrl, updateCvUrl } = useData();
   const { toast } = useToast();
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -35,6 +36,16 @@ export default function Settings() {
   const [addingLink, setAddingLink] = useState(false);
   const [newPlatform, setNewPlatform] = useState("");
   const [newUrl, setNewUrl] = useState("");
+  const cvFileRef = useRef<HTMLInputElement>(null);
+  const { uploadFile: uploadCvFile, isUploading: uploadingCv } = useUpload({
+    onSuccess: async (response) => {
+      await updateCvUrl(response.objectPath);
+      toast({ title: "تم الرفع", description: "تم رفع السيرة الذاتية بنجاح" });
+    },
+    onError: () => {
+      toast({ title: "خطأ", description: "فشل رفع الملف", variant: "destructive" });
+    },
+  });
 
   const handleChangePassword = async () => {
     if (!currentPassword || !newPassword) {
@@ -108,6 +119,60 @@ export default function Settings() {
   return (
     <AdminLayout title="الإعدادات">
       <div className="space-y-6 max-w-3xl">
+        <Card>
+          <CardHeader>
+            <CardTitle className="font-heading flex items-center gap-2">
+              <FileText className="h-5 w-5" />
+              السيرة الذاتية (PDF)
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <p className="text-sm text-muted-foreground">ارفع ملف PDF للسيرة الذاتية ليظهر زر التحميل في الصفحة الرئيسية</p>
+            <div className="flex items-center gap-3">
+              <Button
+                variant="outline"
+                className="gap-2"
+                disabled={uploadingCv}
+                onClick={() => cvFileRef.current?.click()}
+                data-testid="button-upload-cv"
+              >
+                {uploadingCv ? <Loader2 className="h-4 w-4 animate-spin" /> : <Upload className="h-4 w-4" />}
+                {uploadingCv ? "جاري الرفع..." : "رفع ملف PDF"}
+              </Button>
+              <input
+                ref={cvFileRef}
+                type="file"
+                accept="application/pdf"
+                className="hidden"
+                onChange={e => {
+                  const f = e.target.files?.[0];
+                  if (f) uploadCvFile(f);
+                  e.target.value = "";
+                }}
+              />
+              {cvUrl && cvUrl.length > 0 && (
+                <div className="flex items-center gap-2">
+                  <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-indigo-400 hover:underline flex items-center gap-1" data-testid="link-current-cv">
+                    <FileText className="h-3.5 w-3.5" />
+                    عرض الملف الحالي
+                  </a>
+                  <Button
+                    variant="destructive"
+                    size="sm"
+                    onClick={async () => {
+                      await updateCvUrl("");
+                      toast({ title: "تم الحذف", description: "تم حذف السيرة الذاتية" });
+                    }}
+                    data-testid="button-remove-cv"
+                  >
+                    <Trash2 className="h-3.5 w-3.5" />
+                  </Button>
+                </div>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
         <Card>
           <CardHeader>
             <CardTitle className="font-heading flex items-center gap-2">
