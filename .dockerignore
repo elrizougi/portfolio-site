@@ -1,0 +1,21 @@
+# Node & tooling
+node_modules
+npm-debug.log
+yarn-error.log
+.pnpm-store
+
+# IDE / VCS
+.git
+.gitignore
+.vscode
+
+# Local dev artifacts
+.node
+uploads
+dist
+build
+*.local.*
+
+# OS
+Thumbs.db
+*.DS_Store

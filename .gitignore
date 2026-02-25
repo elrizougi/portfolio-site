@@ -4,3 +4,10 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+# local runtime / caches
+.local/
+.node/
+.replit
+
+# uploads / generated content
+server/uploads/
